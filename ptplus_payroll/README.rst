@@ -19,6 +19,29 @@ Configuration
 Changelog
 =========
 
+9.3.0 (2026-08-05)
+~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- The payslip PDF now uses Odoo's standard payslip layout, complemented with
+  the Portuguese details (profession, professional category, beneficiary and
+  taxpayer numbers, insurance, hourly wage, reference pay period, IRS
+  withholding breakdown and a payment information table with the amounts paid
+  by bank transfer, in kind or by meal ticket/card). The employee and other
+  information sections show the Portuguese fields even when they are not
+  filled in, and the styling options available on salary rules (bold, italic,
+  color, title, description) are now reflected on the printed receipt.
+
+9.2.0 (2026-08-05)
+~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- Regular attendance now uses Odoo's native "Attendance" work entry type
+  (displayed as "Assiduidade" in Portuguese) instead of a duplicate type
+  specific to this module. Existing payslips, working schedules and work
+  entries are converted automatically when the module is updated, and the
+  duplicate type is removed.
+
 8.2.2 (2026-01-22)
 ~~~~~~~~~~~~~~~~~~
 **Features**

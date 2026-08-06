@@ -11,7 +11,7 @@
     "author": "Exo Software",
     "website": "https://github.com/exosoftware/portugal-payroll",
     "category": "Localization",
-    "version": "19.0.9.1.1",
+    "version": "19.0.9.3.0",
     "depends": [
         "ptplus",
         "ptplus_reports",
