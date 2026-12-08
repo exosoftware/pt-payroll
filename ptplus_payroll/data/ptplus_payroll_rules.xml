@@ -776,6 +776,7 @@ result = version.l10n_pt_diuturnities</field>
             eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
         />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1470,6 +1471,7 @@ else:
             eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
         />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1500,6 +1502,7 @@ else:
             eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
         />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1530,6 +1533,7 @@ else:
             eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
         />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1560,6 +1564,7 @@ else:
             eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
         />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -3544,9 +3549,11 @@ if 'SUBS_NAT_TRIB_AUTO' in inputs:
     )
 else:
     # Each twelfth is taxed at the rate of the whole allowance (art. 99.º-C
-    # nº6 CIRS). In the admission year a full month's allowance is taken as
-    # the whole allowance, as in any other year.
-    if not pt_is_admission_year(payslip) or (
+    # nº6 CIRS). A full month's allowance is taken as the whole allowance, also
+    # in the admission and cessation years. Paid in one go in those years, the
+    # allowance is only the proportional one (art. 263.º nº2 a) and b) CT) and
+    # the rate follows the amount paid (art. 99.º-C nº5 CIRS).
+    if not (pt_is_admission_year(payslip) or pt_is_cessation_year(payslip)) or (
         "SUBS_NAT_DUO" in rules or "SUBS_NAT_DUO_50" in rules
     ):
         # The rate must be based on the full reference, not on how much of it
@@ -3554,8 +3561,7 @@ else:
         # this period (e.g. an independent christmas receipt) add up to more
         # than that reference, the base must follow the higher real amount
         # instead of understating it. Proportionals are part of what is paid,
-        # not an extra on top of the reference: at an exit only the
-        # proportional allowance may be due (art. 263.º nº2 b) CT).
+        # not an extra on top of the reference.
         previous_slip = payslip.l10n_pt_previous_payslip_id
         previous_paid = 0
         while previous_slip:
@@ -3772,9 +3778,11 @@ if 'SUBS_FER_TRIB_AUTO' in inputs:
     )
 else:
     # Each twelfth is taxed at the rate of the whole allowance (art. 99.º-C
-    # nº6 CIRS). In the admission year a full month's allowance is taken as
-    # the whole allowance, as in any other year.
-    if not pt_is_admission_year(payslip) or (
+    # nº6 CIRS). A full month's allowance is taken as the whole allowance, also
+    # in the admission and cessation years. Paid in one go in those years, the
+    # allowance follows the holidays due then (art. 239.º nº1 and art. 245.º
+    # nº1 CT) and the rate follows the amount paid (art. 99.º-C nº5 CIRS).
+    if not (pt_is_admission_year(payslip) or pt_is_cessation_year(payslip)) or (
         "SUBS_FER_DUO" in rules or "SUBS_FER_DUO_50" in rules
     ):
         # The rate must be based on the full reference, not on how much of it
@@ -3782,8 +3790,7 @@ else:
         # this period (e.g. an independent holidays receipt) add up to more
         # than that reference, the base must follow the higher real amount
         # instead of understating it. Proportionals are part of what is paid,
-        # not an extra on top of the reference: at an exit only the
-        # proportional allowance may be due (art. 263.º nº2 b) CT).
+        # not an extra on top of the reference.
         previous_slip = payslip.l10n_pt_previous_payslip_id
         previous_paid = 0
         while previous_slip:
@@ -4021,6 +4028,28 @@ result = - inputs['DED_SEG_S'].amount</field>
         <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
         <field name="input_usage_payslip" eval="True" />
         <field name="input_name">Dedução Seguro de Saúde [valor]</field>
+        <field name="country_id" ref="base.pt" />
+        <field name="appears_on_payslip">non_zero</field>
+    </record>
+
+    <record id="rule_pt_union_dues" model="hr.salary.rule">
+        <field name="category_ids" eval="[(6, 0, [ref('DES')])]" />
+        <field name="name">Quota Sindical</field>
+        <field name="code">QUOTA_SIND</field>
+        <field name="sequence" eval="283" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = employee.l10n_pt_union_dues_rate and pt_get_union_dues_base(result_rules_pt)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result_rate = - employee.l10n_pt_union_dues_rate
+result = pt_get_union_dues_base(result_rules_pt)</field>
+        <field
+            name="struct_ids"
+            eval="[(6, 0, [ref('hr_payroll_structure_pt_monthly_pay')])]"
+        />
+        <field name="l10n_pt_standard_rule">True</field>
+        <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
         <field name="country_id" ref="base.pt" />
         <field name="appears_on_payslip">non_zero</field>
     </record>

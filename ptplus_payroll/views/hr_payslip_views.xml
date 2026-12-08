@@ -67,6 +67,35 @@
                     invisible="country_code != 'PT' or not l10n_pt_different_months"
                 />
             </field>
+            <group name="top_left" position="after">
+                <group
+                    name="l10n_pt_attendance"
+                    string="Period for Counting Work Entries"
+                    invisible="country_code != 'PT' or not l10n_pt_attendance_date_from"
+                >
+                    <field name="l10n_pt_attendance_empty" invisible="1" />
+                    <div
+                        colspan="2"
+                        class="text-muted"
+                        invisible="not l10n_pt_attendance_empty"
+                    >No days to count on this payslip. The days after the closing day are counted on the next payslip.</div>
+                    <!-- One line, as the period of the payslip. -->
+                    <label
+                        for="l10n_pt_attendance_date_from"
+                        string="From"
+                        invisible="l10n_pt_attendance_empty"
+                    />
+                    <div invisible="l10n_pt_attendance_empty">
+                        <field name="l10n_pt_attendance_date_from" class="oe_inline" />
+                        <label
+                            for="l10n_pt_attendance_date_to"
+                            string="To"
+                            class="mx-2"
+                        />
+                        <field name="l10n_pt_attendance_date_to" class="oe_inline" />
+                    </div>
+                </group>
+            </group>
             <field name="struct_id" position="after">
                 <field
                     name="l10n_pt_previous_payslip_id"
@@ -123,10 +152,76 @@
                 <field name="l10n_pt_different_months" invisible="1" />
                 <field
                     name="l10n_pt_reference_period"
+                    readonly="1"
                     invisible="country_code != 'PT' or not l10n_pt_different_months"
                 />
                 <field name="l10n_pt_independent_slip" />
+                <field name="l10n_pt_use_attendance_closing" invisible="1" />
             </field>
+            <!-- With an attendance closing day on the company, the pay run is
+                 always a calendar month: the reference month sets the period,
+                 and the period for counting work entries is shown in its
+                 place. -->
+            <xpath expr="//label[@for='date_start']" position="attributes">
+                <attribute name="invisible">l10n_pt_use_attendance_closing</attribute>
+            </xpath>
+            <xpath
+                expr="//label[@for='date_start']/following-sibling::div[1]"
+                position="attributes"
+            >
+                <attribute name="invisible">l10n_pt_use_attendance_closing</attribute>
+            </xpath>
+            <xpath
+                expr="//label[@for='date_start']/following-sibling::div[1]"
+                position="after"
+            >
+                <label
+                    for="l10n_pt_reference_period"
+                    string="Reference Month"
+                    invisible="not l10n_pt_use_attendance_closing"
+                />
+                <div class="o_row" invisible="not l10n_pt_use_attendance_closing">
+                    <field
+                        name="l10n_pt_reference_period"
+                        class="oe_inline"
+                        readonly="state != '00_draft'"
+                        required="l10n_pt_use_attendance_closing"
+                    />
+                    <field
+                        name="l10n_pt_reference_year"
+                        class="oe_inline"
+                        options="{'enable_formatting': false}"
+                        readonly="state != '00_draft'"
+                        required="l10n_pt_use_attendance_closing"
+                    />
+                </div>
+                <label
+                    for="l10n_pt_attendance_date_from"
+                    string="Period for Counting Work Entries"
+                    invisible="not l10n_pt_use_attendance_closing or l10n_pt_independent_slip"
+                />
+                <div
+                    class="o_row"
+                    invisible="not l10n_pt_use_attendance_closing or l10n_pt_independent_slip"
+                >
+                    <field
+                        name="l10n_pt_attendance_date_from"
+                        class="oe_inline"
+                        readonly="state != '00_draft'"
+                    />
+                    <i
+                        class="oi mx-2"
+                        data-icon="east"
+                        aria-label="Arrow icon"
+                        title="Arrow"
+                    />
+                    <field
+                        name="l10n_pt_attendance_date_to"
+                        class="oe_inline"
+                        readonly="state != '00_draft'"
+                    />
+                </div>
+            </xpath>
         </field>
     </record>
 

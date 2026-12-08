@@ -49,6 +49,310 @@ change.
 Changelog
 =========
 
+9.18.0 (2026-12-06)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- Attendance closing day. A company that closes the attendance of the month
+  before the last day of the month (for example on the 20th) can now set
+  that day in the Payroll settings and process its pay runs by calendar
+  month:
+
+  - The pay run and its payslips are the calendar month, chosen on the pay
+    run by its reference month and year.
+  - Each payslip has a "Period for Counting Work Entries": from the day after
+    the attendance of the previous payslip of the employee closed, to the
+    closing day. The absences, the overtime and the meal allowance of the
+    payslip are those of that period. The absences after the closing day are
+    deducted on the next payslip and declared to Social Security under the
+    month before.
+  - The period for counting work entries can be changed on the pay run, before
+    its payslips are created.
+  - An employee admitted after the closing day has a payslip in that month.
+    A contract that ends after the closing day is settled on the payslip of
+    that month.
+  - The validation of a payslip closes the attendance up to the closing day
+    only. A time off registered afterwards on a later day of the month goes
+    to the next payslip, and is not marked as late.
+  - A payslip created outside a pay run gets the same period.
+
+  Without a closing day on the company nothing changes: a pay run that spans
+  two months (for example from the 21st to the 20th) works as before.
+
+9.17.1 (2026-12-04)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- A pay run can now create independent payslips of the "Normal" kind. The
+  "Independent Slip" field of the pay run has the new "Normal" option, next
+  to the holiday and Christmas allowances. Before, a "Normal" independent
+  payslip could only be created one at a time, on the payslip form.
+- The payslips of that pay run pay no base salary and no monthly allowances.
+  Each one pays only the salary inputs entered on it afterwards, for example
+  per diems or a bonus, with the IRS and the Social Security that those
+  amounts are subject to.
+- The pay run does not depend on the monthly payroll. It takes any employee,
+  also those that already have the month's regular payslip.
+
+9.17.0 (2026-12-04)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- The payslip now withholds the union dues. The employee form has a new
+  "Union Dues (%)" field, next to "Syndicate", and the payslip withholds that
+  percentage on the new "Quota Sindical" line.
+- By default the percentage applies to the base wage paid in the month: an
+  absence that takes pay away lowers the dues, and the holiday and Christmas
+  allowances pay none. The new "Affects Union Dues" option of the salary
+  rules sets which lines count.
+- The union dues lower the net pay only. They do not change the IRS, the
+  Social Security or the amount of a wage garnishment.
+- The DMR declares the union dues withheld in the month, on the employment
+  income of each employee and on the totals. Before, it always declared zero.
+- The "Quota Sindical" rule has no accounts by default. Set them on the rule
+  with the account of the amount that the company owes to the union.
+
+9.16.6 (2026-11-30)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The payslip that only settles a month already paid (the end of a contract
+  after a pay run that spans two months, or registered after the month was
+  processed) deducts the days after the end of the contract and the absences
+  of its period again. Before, these deductions could be zero in a pay run
+  with more than one employee, and were zero after "Refresh from work
+  entries" on the payslip.
+
+9.16.5 (2026-11-30)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- An end of contract payslip no longer loses the base salary and the other
+  monthly allowances because of another payslip of the same month:
+
+  - When an independent payslip of that month (for example the Christmas
+    allowance or a bonus) was created first, the end of contract payslip pays
+    the month. Before, it only deducted the days after the end of the
+    contract.
+  - After an update of the contractual conditions in the middle of the
+    month, the payslip of the contract that ended pays its days, also when
+    the payslip of the new contract was created first. Before, it only
+    deducted days, and the two payslips did not pay the whole month.
+
+  The end of contract payslip still pays no monthly allowances when an
+  earlier payslip already paid those days: an end after a pay run that spans
+  two months (for example from the 21st to the 20th), or an end registered
+  after the month was processed.
+
+9.16.4 (2026-11-27)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In a pay run that spans two months (for example from the 21st to the 20th),
+  a payslip extended up to the end of a long absence now agrees with the
+  payslips that come after it:
+
+  - When the absence ends on the first day of the next pay run, that day is
+    deducted once. Before, the next payslip deducted it again.
+  - When the contract ends before the end of the month and the payslip is
+    extended up to its last day, the next pay run has no other payslip for
+    that contract. Before, the next pay run stopped with an error on the
+    dates of the payslip.
+  - When that contract ends by an update of the contractual conditions and a
+    new contract starts the next day, the extended payslip is a normal month.
+    Before, it was an end of contract payslip and deducted the days up to
+    the end of the month.
+  - When that contract ends by a renewal, the payslip of the renewing
+    contract starts after the extended payslip. Before, the days of absence
+    between them were deducted twice.
+
+9.16.3 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- When a contract ends by an update of the contractual conditions, with or
+  without a renewal, and the new contract starts the next day, the change of
+  pay run no longer loses days of pay. This applies to pay runs that do not
+  follow the calendar month (for example from the 21st to the 20th), when
+  the new contract starts from the first day of a pay run to the end of that
+  month. The contract that ended keeps that month paid in full, and the new
+  contract is paid from the next month, as a normal month. Before, the
+  contract that ended deducted the days from its end to the end of the
+  month, and no payslip paid them. When the contract ends on the last day of
+  a pay run, its payslip is now a normal month and no longer an end of
+  contract. A payslip created outside a pay run keeps the previous
+  behaviour.
+
+9.16.2 (2026-11-25)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- In a pay run that spans two months (for example from the 21st to the 20th),
+  any absence that is deducted from the pay now extends the payslip up to
+  the last day of the absence, and at most to the end of the month or of the
+  contract. This applies when the absence starts by the end of the
+  processing period and ends after it. Before, only Social Security leaves
+  did this. Other long absences, such as an absence due to an accident at
+  work, left the rest of the month paid in advance, and the next payslip
+  deducted it. Absences in a row count as one absence, also when only days
+  off are between them. Holidays taken and paid absences do not extend the
+  payslip.
+
+9.16.1 (2026-11-24)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In the Holiday Sheets for the work accident insurance, the total of
+  contributions included the exempt meal allowance, as if it paid Social
+  Security contributions. Since version 9.9.12 the total was too high by the
+  exempt meal allowance times the contribution rate. The exempt meal allowance
+  is still declared to the insurer, but the total of contributions now leaves
+  it out.
+- The DRI in the new "DRI" menu no longer declares the exempt meal allowance.
+  It now declares the meal allowance as the DRI in "Payroll Statements" does:
+  only the part subject to contributions.
+
+9.16.0 (2026-11-19)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- Two new reasons for the end of a contract: "By Renewal of the Fixed-Term
+  Contract" and "By Update of the Contractual Conditions and Renewal". Neither
+  ends the employment relationship, so no cessation is communicated to Social
+  Security.
+- When a fixed-term contract ends "By Renewal of the Fixed-Term Contract" and
+  the new contract starts the next day, the payslip batch creates a single
+  payslip for the period, on the new contract, paid as a normal month: the
+  days and absences of both contracts are on it, and no days are deducted for
+  the start or the end of a contract. Before, a renewal in the middle of the
+  month gave two payslips. An update of the contractual conditions, with or
+  without a renewal, keeps the current behaviour: two payslips when it occurs
+  in the middle of the period, one when it occurs at the start of the period.
+
+9.15.1 (2026-11-16)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- The shift subsidy of the contract is now one of the permanent remunerations
+  communicated to Social Security, as "Subsídio de trabalho por turnos"
+  (SPT). Its value is the shift regime rate times the base wage, as on the
+  payslip. Before, a contract with a shift regime never matched what Social
+  Security held when it already had that subsidy, and the employee showed a
+  remuneration to communicate that could not clear.
+
+9.15.0 (2026-11-13)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- In Portuguese companies, a time off registered after its payslip is
+  validated or paid no longer corrects that payslip. Odoo creates the
+  "Validated Time Off to Defer" activity, which asks to add the "Assiduidade
+  (mês anterior)" input to the next payslip of the employee: that input
+  deducts the time off and corrects its month in the DRI. Marking the activity
+  as done clears the warning of the payslip to correct. The "Correct Payslip"
+  actions of that time off show the same instruction instead of correcting
+  the payslip.
+
+9.14.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- The employee form had two "Non-resident" options. Only the one next to the
+  nationality is kept, and it is the one the Modelo 30 and the DMR use. The
+  update moves the option that was marked in the Portuguese block to it.
+
+**Bugfixes**
+
+- The DMR no longer declares the income of non-resident employees. The AT
+  instructions send that income to the Modelo 30, which now reads it from the
+  payslips. Before, it was declared on both.
+
+9.13.6 (2026-11-12)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The shift subsidy and the diuturnities are now declared in the Social
+  Security monthly statement (SCC) as regular monthly subsidies (nature M).
+  Before, they were declared as monthly premiums (nature B), the DRI code of
+  their salary rules. Social Security already knows these values from the
+  permanent remunerations of the worker, so it counted them twice.
+- The salary rules have a new field, "SCC Nature", next to the DRI code. Fill
+  it in when a remuneration has a different nature in the SCC. When it is
+  empty, the SCC declares the DRI code. The DRI does not change.
+
+9.13.5 (2026-11-11)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- On the exit payslip, the IRS rate of a holiday or Christmas allowance
+  paid in one go now follows the amount paid, as in the year of admission.
+  In the year the contract ends the allowance is only the proportional
+  one, but the rate was still picked on a full month's allowance, so an
+  exit early in the year withheld IRS on a Christmas allowance below the
+  first bracket. A contract followed by a renewal is not an exit, and
+  allowances paid in twelfths keep the rate of the whole allowance.
+
+9.13.4 (2026-11-09)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The "Check at SS" button on the employee's SS Communication tab no longer
+  fails with a server error. Social Security now answers the permanent
+  remuneration values as text, and Odoo reads them as numbers again. The
+  comparison of the declared values with the values Social Security assessed
+  for the month also accepts amounts answered as text.
+
+9.13.3 (2026-11-05)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- In November 2026 the IRS withheld on salaries and pensions of employees of
+  Madeira is now also half the value of the withholding tables (Despacho n.º
+  434/2026 of the Madeira Regional Secretary of Finance). As for the Mainland
+  and the Azores, the reduction also applies to the holiday and Christmas
+  allowances paid in that month, and employees whose monthly pay falls in the
+  last bracket of the tables keep the full withholding. From December 2026 the
+  tables apply in full again.
+
+9.13.1 (2026-11-04)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- A payslip with deductions but nothing paid by bank, such as an independent
+  receipt that only deducts a health insurance, showed 0 to receive and the
+  deductions were never recovered. It now shows the negative amount to
+  receive, as a payslip whose deductions exceed the salary already did. Once
+  the payslip is confirmed, that amount can be reported on the employee's
+  next payslip.
+
+9.13.0 (2026-11-04)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- Time types have a new "Social Security Leave" option, for the absences paid
+  by Social Security (sickness, parenthood, family assistance). A time type
+  with this option must also have "Ignore Public Holidays" enabled, so public
+  holidays count in the leave duration.
+- The payroll treats every time type with this option as a Social Security
+  leave, also the ones you create: public holidays inside the leave count as
+  days of absence on the DRI, the leave keeps its hours on those days, and a
+  batch that spans two months extends the payslip up to the end of the leave
+  within the month.
+- The localization's time types for sickness, occupational illness, family
+  assistance, maternity and paternity now have both options enabled, also on
+  existing databases. Their "Social Security Leave" option cannot be disabled.
+
+9.12.1 (2026-11-03)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- The "Contracts Registered at Social Security" table of the employee form
+  now shows one line per contract, with the terms in force. Social Security
+  answers one record for each change of a contract's terms (for instance each
+  raise), so a contract with several changes used to show as several
+  contracts. The number of changes is shown on each line, and the
+  "Information Periods" button lists all of them, grouped by contract.
+
 9.12.0 (2026-10-23)
 ~~~~~~~~~~~~~~~~~~~
 **Features**

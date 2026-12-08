@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_work_entry_type_form_pt" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.form.pt</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="inherit_id" ref="hr_holidays.hr_work_entry_type_view_form" />
+        <field name="arch" type="xml">
+            <field name="include_public_holidays_in_duration" position="after">
+                <field name="l10n_pt_standard_social_security_leave" invisible="1" />
+                <field
+                    name="l10n_pt_social_security_leave"
+                    invisible="country_code != 'PT'"
+                    readonly="l10n_pt_standard_social_security_leave"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

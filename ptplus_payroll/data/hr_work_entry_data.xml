@@ -63,6 +63,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 
@@ -76,6 +77,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 
@@ -86,6 +88,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 
@@ -99,6 +102,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 
@@ -134,6 +138,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 
@@ -144,6 +149,7 @@
         <field name="color">5</field>
         <field name="request_unit">day</field>
         <field name="requires_allocation">False</field>
+        <field name="include_public_holidays_in_duration" eval="True" />
         <field name="country_id" ref="base.pt" />
     </record>
 

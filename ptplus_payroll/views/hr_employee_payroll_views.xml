@@ -223,8 +223,11 @@
                         invisible="not l10n_pt_scc_contracts_checked_on"
                     >
                         <field name="l10n_pt_scc_contracts_checked_on" />
+                        <!-- One line per contract, with the terms of the
+                             information period in force; every period is
+                             listed behind the button. -->
                         <field
-                            name="l10n_pt_scc_ss_contract_ids"
+                            name="l10n_pt_scc_ss_current_contract_ids"
                             nolabel="1"
                             colspan="2"
                         >
@@ -236,7 +239,7 @@
                                 <field name="base_remuneration" />
                                 <field name="currency_id" column_invisible="1" />
                                 <field name="information_start_date" optional="show" />
-                                <field name="information_end_date" optional="show" />
+                                <field name="period_count" optional="show" />
                                 <field name="profession" optional="hide" />
                                 <field name="provision_of_work" optional="hide" />
                                 <field name="work_percentage" optional="hide" />
@@ -244,6 +247,14 @@
                                 <field name="work_days" optional="hide" />
                             </list>
                         </field>
+                        <button
+                            name="action_l10n_pt_scc_open_ss_contract_periods"
+                            type="object"
+                            string="Information Periods"
+                            class="btn-link"
+                            icon="fa-list"
+                            colspan="2"
+                        />
                     </group>
                 </page>
             </xpath>
@@ -581,5 +592,30 @@
         />
         <field name="state">code</field>
         <field name="code">action = records.action_l10n_pt_scc_check_contract()</field>
+    </record>
+
+    <!-- Every information period of the worker's contracts at Social
+         Security (opened grouped by contract from the employee form). -->
+    <record id="l10n_pt_scc_ss_contract_view_list" model="ir.ui.view">
+        <field name="name">l10n_pt.scc.ss.contract.list</field>
+        <field name="model">l10n_pt.scc.ss.contract</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="modality" />
+                <field name="reason" optional="show" />
+                <field name="information_start_date" />
+                <field name="information_end_date" />
+                <field name="base_remuneration" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="is_current_period" optional="show" />
+                <field name="profession" optional="hide" />
+                <field name="provision_of_work" optional="hide" />
+                <field name="work_percentage" optional="hide" />
+                <field name="weekly_hours" optional="hide" />
+                <field name="work_days" optional="hide" />
+            </list>
+        </field>
     </record>
 </odoo>

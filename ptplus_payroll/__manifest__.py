@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://github.com/exosoftware/portugal-payroll",
     "category": "Localization",
-    "version": "20.0.9.12.0",
+    "version": "20.0.9.18.0",
     "depends": [
         "ptplus",
         "ptplus_reports",
@@ -56,6 +56,7 @@
         "views/l10n_pt_scc_worker_communication_views.xml",
         "views/res_config_settings_views.xml",
         "views/hr_salary_rule_views.xml",
+        "views/hr_work_entry_type_views.xml",
         "views/hr_payslip_views.xml",
         "views/hr_payslip_run_views.xml",
         "views/email_template.xml",
@@ -80,7 +81,11 @@
     "assets": {
         "web.assets_backend": [
             "ptplus_payroll/static/src/scss/single_report.scss",
-        ]
+            "ptplus_payroll/static/src/js/hr_payslip_run_form.js",
+        ],
+        "web.assets_tests": [
+            "ptplus_payroll/static/tests/tours/**/*",
+        ],
     },
     "demo": [],
     "post_init_hook": "post_init_hook",

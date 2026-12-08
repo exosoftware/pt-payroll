@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:10+0000\n"
 "Last-Translator: Diogo Pereira <diogo.pereira@exo.pt>\n"
 "Language-Team: Portuguese <https://translation.exosoftware.pt/projects/"
 "portugal-payroll-18-0/ptplus_payroll/pt/>\n"
@@ -74,6 +73,180 @@ msgid ""
 "\n"
 "Changelog\n"
 "=========\n"
+"\n"
+"9.16.0 (2026-11-19)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Features**\n"
+"\n"
+"- Two new reasons for the end of a contract: \"By Renewal of the Fixed-Term\n"
+"  Contract\" and \"By Update of the Contractual Conditions and Renewal\". "
+"Neither\n"
+"  ends the employment relationship, so no cessation is communicated to "
+"Social\n"
+"  Security.\n"
+"- When a fixed-term contract ends \"By Renewal of the Fixed-Term Contract\" "
+"and\n"
+"  the new contract starts the next day, the payslip batch creates a single\n"
+"  payslip for the period, on the new contract, paid as a normal month: the\n"
+"  days and absences of both contracts are on it, and no days are deducted "
+"for\n"
+"  the start or the end of a contract. Before, a renewal in the middle of "
+"the\n"
+"  month gave two payslips. An update of the contractual conditions, with or\n"
+"  without a renewal, keeps the current behaviour: two payslips when it "
+"occurs\n"
+"  in the middle of the period, one when it occurs at the start of the "
+"period.\n"
+"\n"
+"9.15.1 (2026-11-16)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Improvement**\n"
+"\n"
+"- The shift subsidy of the contract is now one of the permanent "
+"remunerations\n"
+"  communicated to Social Security, as \"Subsídio de trabalho por turnos\"\n"
+"  (SPT). Its value is the shift regime rate times the base wage, as on the\n"
+"  payslip. Before, a contract with a shift regime never matched what Social\n"
+"  Security held when it already had that subsidy, and the employee showed a\n"
+"  remuneration to communicate that could not clear.\n"
+"\n"
+"9.15.0 (2026-11-13)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Improvement**\n"
+"\n"
+"- In Portuguese companies, a time off registered after its payslip is\n"
+"  validated or paid no longer corrects that payslip. Odoo creates the\n"
+"  \"Validated Time Off to Defer\" activity, which asks to add the "
+"\"Assiduidade\n"
+"  (mês anterior)\" input to the next payslip of the employee: that input\n"
+"  deducts the time off and corrects its month in the DRI. Marking the "
+"activity\n"
+"  as done clears the warning of the payslip to correct. The \"Correct "
+"Payslip\"\n"
+"  actions of that time off show the same instruction instead of correcting\n"
+"  the payslip.\n"
+"\n"
+"9.14.0 (2026-11-12)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Improvement**\n"
+"\n"
+"- The employee form had two \"Non-resident\" options. Only the one next to "
+"the\n"
+"  nationality is kept, and it is the one the Modelo 30 and the DMR use. The\n"
+"  update moves the option that was marked in the Portuguese block to it.\n"
+"\n"
+"**Bugfixes**\n"
+"\n"
+"- The DMR no longer declares the income of non-resident employees. The AT\n"
+"  instructions send that income to the Modelo 30, which now reads it from "
+"the\n"
+"  payslips. Before, it was declared on both.\n"
+"\n"
+"9.13.6 (2026-11-12)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Bugfixes**\n"
+"\n"
+"- The shift subsidy and the diuturnities are now declared in the Social\n"
+"  Security monthly statement (SCC) as regular monthly subsidies (nature M).\n"
+"  Before, they were declared as monthly premiums (nature B), the DRI code "
+"of\n"
+"  their salary rules. Social Security already knows these values from the\n"
+"  permanent remunerations of the worker, so it counted them twice.\n"
+"- The salary rules have a new field, \"SCC Nature\", next to the DRI code. "
+"Fill\n"
+"  it in when a remuneration has a different nature in the SCC. When it is\n"
+"  empty, the SCC declares the DRI code. The DRI does not change.\n"
+"\n"
+"9.13.5 (2026-11-11)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Bugfixes**\n"
+"\n"
+"- On the exit payslip, the IRS rate of a holiday or Christmas allowance\n"
+"  paid in one go now follows the amount paid, as in the year of admission.\n"
+"  In the year the contract ends the allowance is only the proportional\n"
+"  one, but the rate was still picked on a full month's allowance, so an\n"
+"  exit early in the year withheld IRS on a Christmas allowance below the\n"
+"  first bracket. A contract followed by a renewal is not an exit, and\n"
+"  allowances paid in twelfths keep the rate of the whole allowance.\n"
+"\n"
+"9.13.4 (2026-11-09)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Bugfixes**\n"
+"\n"
+"- The \"Check at SS\" button on the employee's SS Communication tab no "
+"longer\n"
+"  fails with a server error. Social Security now answers the permanent\n"
+"  remuneration values as text, and Odoo reads them as numbers again. The\n"
+"  comparison of the declared values with the values Social Security "
+"assessed\n"
+"  for the month also accepts amounts answered as text.\n"
+"\n"
+"9.13.3 (2026-11-05)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Improvement**\n"
+"\n"
+"- In November 2026 the IRS withheld on salaries and pensions of employees "
+"of\n"
+"  Madeira is now also half the value of the withholding tables (Despacho n."
+"º\n"
+"  434/2026 of the Madeira Regional Secretary of Finance). As for the "
+"Mainland\n"
+"  and the Azores, the reduction also applies to the holiday and Christmas\n"
+"  allowances paid in that month, and employees whose monthly pay falls in "
+"the\n"
+"  last bracket of the tables keep the full withholding. From December 2026 "
+"the\n"
+"  tables apply in full again.\n"
+"\n"
+"9.13.1 (2026-11-04)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Bugfixes**\n"
+"\n"
+"- A payslip with deductions but nothing paid by bank, such as an "
+"independent\n"
+"  receipt that only deducts a health insurance, showed 0 to receive and the\n"
+"  deductions were never recovered. It now shows the negative amount to\n"
+"  receive, as a payslip whose deductions exceed the salary already did. "
+"Once\n"
+"  the payslip is confirmed, that amount can be reported on the employee's\n"
+"  next payslip.\n"
+"\n"
+"9.13.0 (2026-11-04)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Features**\n"
+"\n"
+"- Time types have a new \"Social Security Leave\" option, for the absences "
+"paid\n"
+"  by Social Security (sickness, parenthood, family assistance). A time type\n"
+"  with this option must also have \"Ignore Public Holidays\" enabled, so "
+"public\n"
+"  holidays count in the leave duration.\n"
+"- The payroll treats every time type with this option as a Social Security\n"
+"  leave, also the ones you create: public holidays inside the leave count "
+"as\n"
+"  days of absence on the DRI, the leave keeps its hours on those days, and "
+"a\n"
+"  batch that spans two months extends the payslip up to the end of the "
+"leave\n"
+"  within the month.\n"
+"- The localization's time types for sickness, occupational illness, family\n"
+"  assistance, maternity and paternity now have both options enabled, also "
+"on\n"
+"  existing databases. Their \"Social Security Leave\" option cannot be "
+"disabled.\n"
+"\n"
+"9.12.1 (2026-11-03)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"**Improvement**\n"
+"\n"
+"- The \"Contracts Registered at Social Security\" table of the employee "
+"form\n"
+"  now shows one line per contract, with the terms in force. Social Security\n"
+"  answers one record for each change of a contract's terms (for instance "
+"each\n"
+"  raise), so a contract with several changes used to show as several\n"
+"  contracts. The number of changes is shown on each line, and the\n"
+"  \"Information Periods\" button lists all of them, grouped by contract.\n"
 "\n"
 "9.12.0 (2026-10-23)\n"
 "~~~~~~~~~~~~~~~~~~~\n"
@@ -1586,6 +1759,15 @@ msgid "<b>Third Grade Basic</b>"
 msgstr "<b>3.º Ciclo do Ensino Básico</b>"
 
 #. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.hr_payslip_run_view_form_pt
+msgid ""
+"<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"Arrow icon\" "
+"title=\"Arrow\"/>"
+msgstr ""
+"<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"Ícone de seta\" "
+"title=\"Seta\"/>"
+
+#. module: ptplus_payroll
 #: model:mail.template,body_html:ptplus_payroll.email_template_income_statement_wizard
 msgid ""
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-"
@@ -1926,6 +2108,17 @@ msgid "Abril"
 msgstr "Abril"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_hr_work_entry_type__l10n_pt_social_security_leave
+msgid ""
+"Absence paid by Social Security (sickness, parenthood, family assistance). "
+"Public holidays count in its duration, so \"Ignore Public Holidays\" must be "
+"enabled."
+msgstr ""
+"Ausência paga pela Segurança Social (doença, parentalidade, assistência à "
+"família). Os feriados contam na sua duração, por isso \"Ignorar feriados "
+"públicos\" tem de estar ativo."
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_aggregate_salary_statement_wizard__accept_alerts
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_annual_accumulated_wizard__accept_alerts
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_dmr_statement_wizard__accept_alerts
@@ -2019,6 +2212,14 @@ msgid "Activity Type Icon"
 msgstr "Ícone do Tipo de Atividade"
 
 #. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_leave.py:0
+msgid "Add the \"Assiduidade (mês anterior)\" input to the next payslip of %s"
+msgstr ""
+"Adicione a entrada \"Assiduidade (mês anterior)\" ao próximo recibo de "
+"vencimento de %s"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_income_tax_pt__addi_port_to_be_abated_per_dep
 msgid "Additional Portion To Be Abated Der Dependent"
 msgstr "Parcela Adicional a Abater por Dependente"
@@ -2068,6 +2269,11 @@ msgstr "Afeta Salário Hora Suplementar"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_rule__l10n_pt_affects_temr
 msgid "Affects TEMR"
 msgstr "Afeta TEMR"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_rule__l10n_pt_affects_union_dues
+msgid "Affects Union Dues"
+msgstr "Afeta Quota Sindical"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_after_payslip_id
@@ -2400,6 +2606,23 @@ msgid "Attachments"
 msgstr "Penhoras"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_res_company__l10n_pt_attendance_closing_day
+#: model:ir.model.fields,field_description:ptplus_payroll.field_res_config_settings__l10n_pt_attendance_closing_day
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
+msgid "Attendance Closing Day"
+msgstr "Dia de Fecho da Assiduidade"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_attendance_date_from
+msgid "Attendance From"
+msgstr "Assiduidade De"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_attendance_date_to
+msgid "Attendance To"
+msgstr "Assiduidade Até"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip__l10n_pt_reference_period__8
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip_run__l10n_pt_reference_period__8
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_version__l10n_pt_christmas_allowance_payment_month__08
@@ -2450,6 +2673,7 @@ msgstr "Recibo Independente"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_ss_contract__base_remuneration
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__p
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__p
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__p
 msgid "Base Remuneration"
@@ -2474,6 +2698,16 @@ msgstr "Data de Nascimento"
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__kind__nature
 msgid "By Nature"
 msgstr "Por Natureza"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_version__l10n_pt_reason_for_end_of_contract__998
+msgid "By Renewal of the Fixed-Term Contract"
+msgstr "Por Renovação do Contrato a Termo"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_version__l10n_pt_reason_for_end_of_contract__997
+msgid "By Update of the Contractual Conditions and Renewal"
+msgstr "Por Atualização das Condições Contratuais e Renovação"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__kind__worker
@@ -2612,6 +2846,7 @@ msgstr "Consultado Em"
 #. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip__l10n_pt_independent_slip__christmas
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip_run__l10n_pt_independent_slip__christmas
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__n
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__n
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__n
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
@@ -2691,6 +2926,7 @@ msgid "Comissões"
 msgstr "Comissões"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__c
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__c
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__c
 msgid "Commissions"
@@ -3014,6 +3250,7 @@ msgid "Contract Termination"
 msgstr "Cessação de Contrato"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__d
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__d
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__d
 msgid "Contract Termination Compensation"
@@ -3043,7 +3280,7 @@ msgid "Contracts Checked at SS"
 msgstr "Contratos Consultados na SS"
 
 #. module: ptplus_payroll
-#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_scc_ss_contract_ids
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_scc_ss_current_contract_ids
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
 msgid "Contracts Registered at Social Security"
 msgstr "Contratos Registados na Segurança Social"
@@ -3248,6 +3485,11 @@ msgid "Currency"
 msgstr "Moeda"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_ss_contract__is_current_period
+msgid "Current Period"
+msgstr "Período Atual"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_holiday_sheets_wizard_line__insurance_company_code
 msgid "Código da Seguradora"
 msgstr "Código da Seguradora"
@@ -3397,6 +3639,25 @@ msgstr "Data da Cessação do Facto"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_payroll_statement_wizard_pt__date_of_occurrence
 msgid "Date of Occurance of the Event"
 msgstr "Data da Ocorrência do Facto"
+
+#. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
+msgid "Day of the Month"
+msgstr "Dia do Mês"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_res_company__l10n_pt_attendance_closing_day
+#: model:ir.model.fields,help:ptplus_payroll.field_res_config_settings__l10n_pt_attendance_closing_day
+msgid ""
+"Day of the month on which the attendance of a pay run closes. The payslip "
+"pays the whole month and counts absences, overtime and meal allowance days "
+"from the day after the previous closing to this day. Leave empty to count "
+"the attendance of the whole month."
+msgstr ""
+"Dia do mês em que fecha a assiduidade de uma execução de pagamento. O recibo "
+"paga o mês completo e conta as faltas, o trabalho suplementar e os dias de "
+"subsídio de refeição desde o dia seguinte ao fecho anterior até este dia. "
+"Deixe vazio para contar a assiduidade do mês completo."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_payroll_statement_wizard_pt__date_that_determined_the_obligation_to_declare
@@ -3957,6 +4218,7 @@ msgstr "Justa causa por iniciativa do empregador"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_expense__display_name
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_income_tax_pt__display_name
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_insurance_company_pt__display_name
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_leave__display_name
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_marital_status_pt__display_name
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__display_name
@@ -4214,6 +4476,11 @@ msgid "Employer"
 msgstr "Entidade Empregadora"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_statement_line__company_tax_rate
+msgid "Employer Rate (%)"
+msgstr "Taxa Entidade Empregadora (%)"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_single_report_statement_wizard_experimental__ru_admin_retirement_disability_survivor_pensions
 #: model:ir.model.fields,field_description:ptplus_payroll.field_payroll_statement_wizard_pt__ru_admin_retirement_disability_survivor_pensions
 msgid "Employer-administered retirement, disability, and survivor pensions"
@@ -4283,6 +4550,11 @@ msgid "Empresário em Nome Individual"
 msgstr "Empresário em Nome Individual"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_attendance_empty
+msgid "Empty Attendance Period"
+msgstr "Período de Assiduidade Vazio"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_res_company__l10n_pt_enable_provisions
 #: model:ir.model.fields,field_description:ptplus_payroll.field_res_config_settings__l10n_pt_enable_provisions
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
@@ -4331,6 +4603,11 @@ msgid "End of a service commission or similar, at the employer's initiative"
 msgstr ""
 "Cessação de comissão de serviço ou situação equiparada por iniciativa do "
 "empregador"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__res_company__l10n_pt_attendance_closing_day__31
+msgid "End of the month"
+msgstr "Final do mês"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_ru_extra_data_employee__entry_reason
@@ -4697,6 +4974,7 @@ msgid "February"
 msgstr "Fevereiro"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__h
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__h
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__h
 msgid "Fees for Accumulation"
@@ -4952,6 +5230,7 @@ msgstr ""
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_worker_detail_remuneration__date_from
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.employee_send_email_button_view_pt
 msgid "From"
 msgstr "De"
 
@@ -5057,6 +5336,7 @@ msgid "History"
 msgstr "Histórico"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__f
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__f
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__f
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
@@ -5408,6 +5688,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_expense__id
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_income_tax_pt__id
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_insurance_company_pt__id
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_leave__id
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_marital_status_pt__id
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__id
@@ -5602,6 +5883,16 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Se assinalado, algumas mensagens têm erro de entrega."
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_hr_salary_rule__l10n_pt_affects_union_dues
+msgid ""
+"If checked, the amount of this rule is part of the pay on which the union "
+"dues of the employee are computed. A deduction lowers it."
+msgstr ""
+"Se marcado, o valor desta regra faz parte da remuneração sobre a qual é "
+"calculada a quota sindical do funcionário. Um desconto reduz essa "
+"remuneração."
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,help:ptplus_payroll.field_hr_salary_rule__l10n_pt_excluded_from_wage_garnishment_base
 msgid ""
 "If checked, this rule's amount is not considered when calculating the wage "
@@ -5635,6 +5926,18 @@ msgstr ""
 "Se este campo for deixado em branco, o complemento salarial será aplicado a "
 "todos os recibos cuja data inicial seja igual ou posterior à data de início "
 "do respetivo complemento salarial."
+
+#. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_leave.py:0
+msgid ""
+"In Portuguese companies the time off is not deferred to the next month. Add "
+"the \"Assiduidade (mês anterior)\" input to the next payslip of the employee "
+"instead."
+msgstr ""
+"Nas empresas portuguesas, a ausência não é adiada para o mês seguinte. "
+"Adicione a entrada \"Assiduidade (mês anterior)\" ao próximo recibo de "
+"vencimento do trabalhador."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_version__l10n_pt_meal_allowance_payment_method__kind
@@ -5760,6 +6063,23 @@ msgid "Info"
 msgstr "Informação"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_ss_contract__period_count
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
+msgid "Information Periods"
+msgstr "Períodos de Informação"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_scc_ss_contract_ids
+msgid "Information Periods Registered at Social Security"
+msgstr "Períodos de Informação Registados na Segurança Social"
+
+#. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_employee.py:0
+msgid "Information Periods at Social Security - %s"
+msgstr "Períodos de Informação na Segurança Social - %s"
+
+#. module: ptplus_payroll
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.hr_salary_complement_pt_view_search
 msgid "Input Type"
 msgstr "Tipo de Entrada"
@@ -5828,6 +6148,7 @@ msgid "Integrated"
 msgstr "Integrado"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__i
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__i
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__i
 msgid "Intermittent Contract Compensation"
@@ -6263,6 +6584,7 @@ msgid "Mandatory Contributions Amount"
 msgstr "Valor das Contribuições Obrigatórias"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_statement_line__manual
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_payment_document__payment_source__manual
 msgid "Manual"
 msgstr ""
@@ -6334,6 +6656,7 @@ msgid "May"
 msgstr "Maio"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__r
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__r
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__r
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
@@ -6593,7 +6916,7 @@ msgstr "Diversos"
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_worked_days__l10n_pt_missing_days_for_dri_curr_period
 msgid "Missing Days for DRI in the Current Period"
-msgstr "Valor em falta na empresa atual"
+msgstr "Dias em Falta para DRI no Período Atual"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_worked_days__l10n_pt_missing_days_for_dri_prev_period
@@ -6672,6 +6995,7 @@ msgid "Monthly Income"
 msgstr "Rendimento Mensal"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__b
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__b
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__b
 msgid "Monthly Premiums and Bonuses"
@@ -6910,6 +7234,7 @@ msgid "Night Overtime Workdays Rate"
 msgstr "Perc. Hora Extra Noturna Dias Úteis"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__t
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__t
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__t
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
@@ -6960,6 +7285,15 @@ msgstr "Sem Recibos"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_same_reference_month_count
 msgid "No Salary Complement"
 msgstr "Sem Complemento Salarial"
+
+#. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.employee_send_email_button_view_pt
+msgid ""
+"No days to count on this payslip. The days after the closing day are counted "
+"on the next payslip."
+msgstr ""
+"Sem dias para contar neste recibo. Os dias depois do fecho são contados no "
+"recibo seguinte."
 
 #. module: ptplus_payroll
 #. odoo-python
@@ -7017,11 +7351,7 @@ msgid "Nome da Empresa"
 msgstr "Nome da Empresa"
 
 #. module: ptplus_payroll
-#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_non_resident
-msgid "Non Resident"
-msgstr "Não Residente"
-
-#. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__o
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__o
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__o
 msgid "Non-Monthly Premiums and Bonuses"
@@ -7075,6 +7405,7 @@ msgstr "Nenhum."
 #. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip__l10n_pt_independent_slip__normal
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip__l10n_pt_payslip_type__normal
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_payslip_run__l10n_pt_independent_slip__normal
 msgid "Normal"
 msgstr "Normal"
 
@@ -7466,6 +7797,7 @@ msgid "Outubro"
 msgstr "Outubro"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__s
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__s
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__s
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
@@ -8007,10 +8339,20 @@ msgid "Per Diem National"
 msgstr "Ajudas de Custo Nacional"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__a
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__a
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__a
 msgid "Per Diem and Transport Allowances"
 msgstr "Ajudas de Custo e Transportes"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_hr_employee__l10n_pt_union_dues_rate
+msgid ""
+"Percentage withheld from the pay for the union dues. It applies to the "
+"amount of the salary rules marked with Affects Union Dues."
+msgstr ""
+"Percentagem descontada na remuneração para a quota sindical. Aplica-se ao "
+"valor das regras salariais marcadas com Afeta Quota Sindical."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_aggregate_salary_statement_wizard__period
@@ -8033,6 +8375,12 @@ msgstr "Fim do Período"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_statement__date_from
 msgid "Period Start"
 msgstr "Início do Período"
+
+#. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.employee_send_email_button_view_pt
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.hr_payslip_run_view_form_pt
+msgid "Period for Counting Work Entries"
+msgstr "Período de Contagem de Entradas de Trabalho"
 
 #. module: ptplus_payroll
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.report_dri_stmt_pt
@@ -8380,6 +8728,11 @@ msgid "Qualifications"
 msgstr "Habilitações"
 
 #. module: ptplus_payroll
+#: model:hr.salary.rule,name:ptplus_payroll.rule_pt_union_dues
+msgid "Quota Sindical"
+msgstr "Quota Sindical"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_worker_detail_contribution__quotation_amount
 msgid "Quotation"
 msgstr "Quotização"
@@ -8519,6 +8872,7 @@ msgid "Reduction of Withholding Tax Form Home Loan Holders"
 msgstr "Redução de IRS para Detentores de Empréstimos à Habitação"
 
 #. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.hr_payslip_run_view_form_pt
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.report_dri_stmt_pt
 msgid "Reference Month"
 msgstr "Mês de Referência"
@@ -8537,6 +8891,7 @@ msgstr "Periodo de Refêrencia"
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_allowance_provision_correction_pt__reference_year
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip__l10n_pt_reference_year
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_run__l10n_pt_reference_year
 msgid "Reference Year"
 msgstr "Ano de Refêrencia"
 
@@ -8603,12 +8958,14 @@ msgid "Region"
 msgstr "Região"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__m
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__m
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__m
 msgid "Regular Monthly Subsidies"
 msgstr "Subsídios de Caráter Regular Mensal"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__x
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__x
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__x
 msgid "Regular Non-Monthly Subsidies"
@@ -8684,6 +9041,15 @@ msgstr "Consulta de Remunerações"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_version__l10n_pt_scc_remuneration_pending
 msgid "Remuneration Update to Communicate"
 msgstr "Atualização de Remuneração a Comunicar"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_hr_salary_rule__l10n_pt_scc_nature
+msgid ""
+"Remuneration nature declared in the Social Security monthly statement (SCC). "
+"Leave empty to declare the DRI code."
+msgstr ""
+"Natureza da remuneração declarada na declaração mensal de remunerações da "
+"Segurança Social (SCC). Deixe vazio para declarar o código DRI."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_worker_detail_wizard__remuneration_line_ids
@@ -8907,6 +9273,11 @@ msgstr "Linha de Comparação SCC"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_res_config_settings__l10n_pt_scc_active
 msgid "SCC Membership (PSI)"
 msgstr "Adesão ao SCC (PSI)"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_rule__l10n_pt_scc_nature
+msgid "SCC Nature"
+msgstr "Natureza SCC"
 
 #. module: ptplus_payroll
 #: model:ir.model,name:ptplus_payroll.model_l10n_pt_scc_payment_document
@@ -9517,6 +9888,11 @@ msgstr ""
 "A operação %(operation)s da Segurança Social falhou: %(code)s - %(message)s"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_work_entry_type__l10n_pt_social_security_leave
+msgid "Social Security Leave"
+msgstr "Baixa"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_payment_document__payment_message
 msgid "Social Security Payment Message"
 msgstr "Mensagem de Pagamento da Segurança Social"
@@ -9791,9 +10167,30 @@ msgstr ""
 
 #. module: ptplus_payroll
 #. odoo-python
+#: code:addons/ptplus_payroll/models/l10n_pt_scc_payment_document.py:0
+msgid "Social Security payment receipts query failed: %(code)s - %(message)s"
+msgstr ""
+"A consulta dos comprovativos de pagamento à Segurança Social falhou: "
+"%(code)s - %(message)s"
+
+#. module: ptplus_payroll
+#. odoo-python
 #: code:addons/ptplus_payroll/models/hr_version.py:0
 msgid "Social Security query failed: %(code)s - %(message)s"
 msgstr "A consulta à Segurança Social falhou: %(code)s - %(message)s"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_l10n_pt_scc_statement_line__company_tax_rate
+msgid "Social Security rate of the employer the payslips were computed at."
+msgstr ""
+"Taxa de Segurança Social da entidade empregadora com que os recibos foram "
+"calculados."
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_l10n_pt_scc_statement_line__employee_tax_rate
+msgid "Social Security rate of the worker the payslips were computed at."
+msgstr ""
+"Taxa de Segurança Social do trabalhador com que os recibos foram calculados."
 
 #. module: ptplus_payroll
 #. odoo-python
@@ -9869,14 +10266,14 @@ msgstr ""
 msgid ""
 "Social Security workplace code of the worker, as registered by Social "
 "Security for the employer's establishments. Read from the establishment code "
-"of the work location's contact, falling back to the work address - the same "
-"code the monthly declaration uses."
+"of the work address (or its parent company), as the monthly declaration "
+"does, falling back to the work location's contact."
 msgstr ""
 "Código do local de trabalho do trabalhador na Segurança Social, conforme "
 "registado pela Segurança Social para os estabelecimentos da entidade "
-"empregadora. Lido do código de estabelecimento do contacto do local de "
-"trabalho, com recurso à morada de trabalho - o mesmo código usado pela "
-"declaração mensal."
+"empregadora. Lido do código de estabelecimento da morada de trabalho (ou da "
+"sua empresa-mãe), tal como na declaração mensal, com recurso ao contacto do "
+"local de trabalho."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_single_report_statement_wizard_experimental__ru_social_action_support_expenses
@@ -9929,13 +10326,13 @@ msgstr "Sociedade por Quotas"
 #: code:addons/ptplus_payroll/models/l10n_pt_scc_statement.py:0
 msgid ""
 "Some salary rules carry a DRI remuneration code that Social Security does "
-"not accept in the SCC (natures of Despacho n.º 2-I/SESS/2011). Change the "
-"DRI code of those rules to the nature the remuneration belongs to:\n"
+"not accept in the SCC (natures of Despacho n.º 2-I/SESS/2011). Set the SCC "
+"nature of those rules to the nature the remuneration belongs to:\n"
 "%s"
 msgstr ""
 "Algumas regras salariais têm um código de remuneração DRI que a Segurança "
-"Social não aceita no SCC (naturezas do Despacho n.º 2-I/SESS/2011). Altere o "
-"código DRI dessas regras para a natureza a que a remuneração pertence:\n"
+"Social não aceita no SCC (naturezas do Despacho n.º 2-I/SESS/2011). Preencha "
+"a natureza SCC dessas regras com a natureza a que a remuneração pertence:\n"
 "%s"
 
 #. module: ptplus_payroll
@@ -9952,6 +10349,11 @@ msgstr "Cônjuge não recebe renda da categoria A ou H"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_rule__l10n_pt_standard_rule
 msgid "Standard Rule"
 msgstr "Regra Padrão"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_work_entry_type__l10n_pt_standard_social_security_leave
+msgid "Standard Social Security Leave"
+msgstr "Baixa Padrão"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_ss_contract__start_date
@@ -10809,6 +11211,27 @@ msgid "The net amount of"
 msgstr "O valor líquido de"
 
 #. module: ptplus_payroll
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
+msgid ""
+"The payslip pays the whole month and counts absences, overtime and meal "
+"allowance days up to this day. The days after it are settled on the next "
+"payslip. Leave empty to count the attendance of the whole month."
+msgstr ""
+"O recibo paga o mês completo e conta as faltas, o trabalho suplementar e os "
+"dias de subsídio de refeição até este dia. Os dias depois dele são acertados "
+"no recibo seguinte. Deixe vazio para contar a assiduidade do mês completo."
+
+#. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_payslip_run.py:0
+msgid ""
+"The period for counting work entries must have both dates, and end by the "
+"last day of the pay run."
+msgstr ""
+"O período de contagem de entradas de trabalho tem de ter as duas datas, e "
+"terminar até ao último dia da execução de pagamento."
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,help:ptplus_payroll.field_l10n_pt_scc_statement__expected_obligation
 msgid ""
 "The obligation the declared values produce: each value times the worker's "
@@ -10909,6 +11332,15 @@ msgstr "As datas selecionadas devem estar no mesmo ano. "
 #: code:addons/ptplus_payroll/wizards/l10n_pt_income_stmt_wizard.py:0
 msgid "The selected period must be within the same year."
 msgstr "O período selecionado deve estar no mesmo ano."
+
+#. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_work_entry_type.py:0
+msgid ""
+"The time type %(name)s is a Social Security leave. Enable \"Ignore Public "
+"Holidays\"."
+msgstr ""
+"O tipo de tempo %(name)s é uma baixa. Ative \"Ignorar feriados públicos\"."
 
 #. module: ptplus_payroll
 #. odoo-python
@@ -11232,6 +11664,11 @@ msgid "Ticket/Card"
 msgstr "Ticket/Cartão"
 
 #. module: ptplus_payroll
+#: model:ir.model,name:ptplus_payroll.model_hr_leave
+msgid "Time Off"
+msgstr "Ausência"
+
+#. module: ptplus_payroll
 #: model:ir.model,name:ptplus_payroll.model_hr_work_entry_type
 msgid "Time Type"
 msgstr "Tipo de Tempo"
@@ -11243,6 +11680,7 @@ msgstr "Tipo de Registo"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_worker_detail_remuneration__date_to
+#: model_terms:ir.ui.view,arch_db:ptplus_payroll.employee_send_email_button_view_pt
 msgid "To"
 msgstr "Até"
 
@@ -11549,12 +11987,18 @@ msgid "Union Dues"
 msgstr "Quotizações Sindicais"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_union_dues_rate
+msgid "Union Dues (%)"
+msgstr "Quota Sindical (%)"
+
+#. module: ptplus_payroll
 #. odoo-python
 #: code:addons/ptplus_payroll/webservice.py:0
 msgid "Unknown Error"
 msgstr "Erro Desconhecido"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields.selection,name:ptplus_payroll.selection__hr_salary_rule__l10n_pt_scc_nature__2
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_comparison_line__nature__2
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_statement_line__nature__2
 msgid "Untaken Holidays Paid on Termination"
@@ -11570,6 +12014,11 @@ msgstr "Até"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_version__l10n_pt_scc_updated_remunerations
 msgid "Updated Remunerations"
 msgstr "Remunerações Atualizadas"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_run__l10n_pt_use_attendance_closing
+msgid "Uses Attendance Closing Day"
+msgstr "Usa o Dia de Fecho da Assiduidade"
 
 #. module: ptplus_payroll
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.hr_salary_complement_pt_view_form
@@ -11672,6 +12121,12 @@ msgid "Validated"
 msgstr "Validado"
 
 #. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_leave.py:0
+msgid "Validated Time Off to Defer"
+msgstr "Ausência Validada a Ser Adiada"
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_holiday_sheets_wizard_line__amount
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_payroll_income_stmt_wizard_line__income_amount
 msgid "Valor"
@@ -11760,6 +12215,16 @@ msgstr "Valor"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_submission__record_count
 msgid "Value Records"
 msgstr "Registos de Valores"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,help:ptplus_payroll.field_l10n_pt_scc_statement_line__manual
+msgid ""
+"Value added or changed by hand. Computing the lines again keeps it, in place "
+"of the value the payslips declare for the same worker, month and nature."
+msgstr ""
+"Valor adicionado ou alterado manualmente. Ao calcular novamente as linhas, "
+"este valor mantém-se e substitui o valor que os recibos declaram para o "
+"mesmo trabalhador, mês e natureza."
 
 #. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_employee__l10n_pt_value_per_km_in_own_vehicle
@@ -12200,6 +12665,16 @@ msgid "Work Duration Type"
 msgstr "Tipo de Duração do Trabalho"
 
 #. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_run__l10n_pt_attendance_date_from
+msgid "Work Entries Counted From"
+msgstr "Entradas de Trabalho Contadas De"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_run__l10n_pt_attendance_date_to
+msgid "Work Entries Counted To"
+msgstr "Entradas de Trabalho Contadas Até"
+
+#. module: ptplus_payroll
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.view_employee_form_pt_payroll
 msgid "Work Expenses"
 msgstr "Despesas de Trabalho"
@@ -12236,6 +12711,11 @@ msgstr "Organização do Horário de Trabalho"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_version__l10n_pt_work_schedule_exemption_option
 msgid "Work Shedule Exemption Option"
 msgstr "Opção Isenção do Horário de Trabalho"
+
+#. module: ptplus_payroll
+#: model:ir.model.fields,field_description:ptplus_payroll.field_l10n_pt_scc_statement_line__employee_tax_rate
+msgid "Worker Rate (%)"
+msgstr "Taxa Trabalhador (%)"
 
 #. module: ptplus_payroll
 #: model:ir.model.fields.selection,name:ptplus_payroll.selection__l10n_pt_scc_worker_communication__communication_type__workplace_transfer

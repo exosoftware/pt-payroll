@@ -77,6 +77,22 @@
                         </div>
                     </setting>
                     <setting
+                        string="Attendance Closing Day"
+                        help="The payslip pays the whole month and counts absences, overtime and meal allowance days up to this day. The days after it are settled on the next payslip. Leave empty to count the attendance of the whole month."
+                        company_dependent="1"
+                    >
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label
+                                    string="Day of the Month"
+                                    for="l10n_pt_attendance_closing_day"
+                                    class="col-lg-6 o_light_label"
+                                />
+                                <field name="l10n_pt_attendance_closing_day" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
                         string="Holiday and Christmas Allowances"
                         help="Default holiday and Christmas allowance values for new employee contracts"
                         company_dependent="1"
