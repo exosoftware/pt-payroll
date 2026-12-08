@@ -432,13 +432,14 @@
             </span>
         </xpath>
         <!-- The rate column is narrow, so "11.0 %" can wrap between the
-             number and the "%" sign. The SS rule stores a negative rate
-             (it's a deduction), but the payslip should show it as positive. -->
+             number and the "%" sign. The SS and the union dues rules store a
+             negative rate (they are deductions), but the payslip should show
+             it as positive. -->
         <xpath expr="//td[@id='payslip_line_rate']/span" position="attributes">
             <attribute name="class">text-nowrap</attribute>
             <attribute
                 name="t-out"
-            >str(round(abs(line.rate) if line.code == 'SS' else line.rate, 2)) + ' %'</attribute>
+            >str(round(abs(line.rate) if line.code in ('SS', 'QUOTA_SIND') else line.rate, 2)) + ' %'</attribute>
         </xpath>
         <!-- Absence/holiday lines show the number of days instead of the
              computed quantity, and no unit amount. -->

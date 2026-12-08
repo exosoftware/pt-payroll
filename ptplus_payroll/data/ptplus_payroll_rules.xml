@@ -666,6 +666,7 @@ result = version.l10n_pt_diuturnities</field>
 result = version.l10n_pt_diuturnities</field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1174,6 +1175,7 @@ else:
     result = version.l10n_pt_shift_regime_rate * version.wage </field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1197,6 +1199,7 @@ else:
     result = version.l10n_pt_shift_regime_rate * version.wage </field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1220,6 +1223,7 @@ else:
     result = version.l10n_pt_shift_regime_rate * version.wage </field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1243,6 +1247,7 @@ else:
     result = version.l10n_pt_shift_regime_rate * version.wage </field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">B</field>
+        <field name="l10n_pt_scc_nature">M</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
         <field name="l10n_pt_dmr_exempt_amount">N/A</field>
         <field name="l10n_pt_standard_rule">True</field>
@@ -1284,7 +1289,7 @@ if 'FER_NAO_GOZ_AMOUNT' in inputs:
     result = inputs['FER_NAO_GOZ_AMOUNT'].amount
 else:
     result = get_total_affects_holiday_rules(result_rules_pt) / 22
-result_qty = inputs['FER_NAO_GOZ'].amount</field>
+result_qty = inputs['FER_NAO_GOZ'].amount if 'FER_NAO_GOZ' in inputs else 1</field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_dri_subject_amount">2</field>
         <field name="l10n_pt_dmr_subject_amount">A</field>
@@ -2289,6 +2294,29 @@ result = pt_hourly_wage(result_rules_pt, version)</field>
     </record>
 
     <!-- Desconto -->
+    <record id="rule_pt_temporary_partial_incapacity" model="hr.salary.rule">
+        <field name="category_id" ref="DES" />
+        <field name="name">Incapacidade Temporária Parcial</field>
+        <field name="code">ITP</field>
+        <field name="sequence">195</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = 'BASIC' in rules and ('ITP_VALOR' in inputs or bool(pt_get_incapacity_deduction(result_rules_pt, version)))</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+if 'ITP_VALOR' in inputs:
+    result = -abs(inputs['ITP_VALOR'].amount)
+else:
+    result = pt_get_incapacity_deduction(result_rules_pt, version)</field>
+        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
+        <field name="l10n_pt_dri_subject_amount">P</field>
+        <field name="l10n_pt_dmr_subject_amount">A</field>
+        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
+        <field name="l10n_pt_standard_rule">True</field>
+        <field name="l10n_pt_affects_income_tax">True</field>
+        <field name="l10n_pt_affects_temr">True</field>
+    </record>
+
     <record
         id="rule_pt_unprofessional_missing_other_justified_absences"
         model="hr.salary.rule"
@@ -2727,111 +2755,6 @@ result = worked_days["FALTA310"].amount</field>
         <field name="l10n_pt_affects_temr">True</field>
     </record>
 
-    <record id="rule_pt_discount_work_schedule_exemption" model="hr.salary.rule">
-        <field name="category_id" ref="DES" />
-        <field name="name">Desconto Isenção Horário de Trabalho</field>
-        <field name="code">DES_ISENCAO_HOR_TRAB</field>
-        <field name="sequence">230</field>
-        <field name="condition_select">python</field>
-        <field name="condition_python">
-result = 'ISENCAO_HOR_TRAB' in rules and pt_get_proportional_allowance(rules["ISENCAO_HOR_TRAB"], pt_get_result_rules("ISENCAO_HOR_TRAB", result_rules))</field>
-        <field name="amount_select">code</field>
-        <field name="amount_python_compute">
-result = -pt_get_proportional_allowance(rules["ISENCAO_HOR_TRAB"], pt_get_result_rules("ISENCAO_HOR_TRAB", result_rules))
-</field>
-        <field name="l10n_pt_dri_subject_amount">M</field>
-        <field name="l10n_pt_dmr_subject_amount">A</field>
-        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
-        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
-        <field name="l10n_pt_standard_rule">True</field>
-        <field name="l10n_pt_affects_income_tax">True</field>
-        <field name="l10n_pt_affects_temr">True</field>
-    </record>
-
-    <record id="rule_pt_discount_two_shift_regime" model="hr.salary.rule">
-        <field name="category_id" ref="DES" />
-        <field name="name">Desconto Regime de 2 Turnos</field>
-        <field name="code">DES_REG_2_TUR</field>
-        <field name="sequence">231</field>
-        <field name="condition_select">python</field>
-        <field name="condition_python">
-result = 'REG_2_TUR' in rules and pt_get_proportional_allowance(rules["REG_2_TUR"], pt_get_result_rules("REG_2_TUR", result_rules))</field>
-        <field name="amount_select">code</field>
-        <field name="amount_python_compute">
-result = -pt_get_proportional_allowance(rules["REG_2_TUR"], pt_get_result_rules("REG_2_TUR", result_rules))
-</field>
-        <field name="l10n_pt_dri_subject_amount">B</field>
-        <field name="l10n_pt_dmr_subject_amount">A</field>
-        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
-        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
-        <field name="l10n_pt_standard_rule">True</field>
-        <field name="l10n_pt_affects_income_tax">True</field>
-        <field name="l10n_pt_affects_temr">True</field>
-    </record>
-
-    <record id="rule_pt_discount_three_shift_regime" model="hr.salary.rule">
-        <field name="category_id" ref="DES" />
-        <field name="name">Desconto Regime de 3 Turnos</field>
-        <field name="code">DES_REG_3_TUR</field>
-        <field name="sequence">232</field>
-        <field name="condition_select">python</field>
-        <field name="condition_python">
-result = 'REG_3_TUR' in rules and pt_get_proportional_allowance(rules["REG_3_TUR"], pt_get_result_rules("REG_3_TUR", result_rules))</field>
-        <field name="amount_select">code</field>
-        <field name="amount_python_compute">
-result = -pt_get_proportional_allowance(rules["REG_3_TUR"], pt_get_result_rules("REG_3_TUR", result_rules))
-</field>
-        <field name="l10n_pt_dri_subject_amount">B</field>
-        <field name="l10n_pt_dmr_subject_amount">A</field>
-        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
-        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
-        <field name="l10n_pt_standard_rule">True</field>
-        <field name="l10n_pt_affects_income_tax">True</field>
-        <field name="l10n_pt_affects_temr">True</field>
-    </record>
-
-    <record id="rule_pt_discount_four_shift_regime" model="hr.salary.rule">
-        <field name="category_id" ref="DES" />
-        <field name="name">Desconto Regime de 4 Turnos</field>
-        <field name="code">DES_REG_4_TUR</field>
-        <field name="sequence">232</field>
-        <field name="condition_select">python</field>
-        <field name="condition_python">
-result = 'REG_4_TUR' in rules and pt_get_proportional_allowance(rules["REG_4_TUR"], pt_get_result_rules("REG_4_TUR", result_rules))</field>
-        <field name="amount_select">code</field>
-        <field name="amount_python_compute">
-result = -pt_get_proportional_allowance(rules["REG_4_TUR"], pt_get_result_rules("REG_4_TUR", result_rules))
-</field>
-        <field name="l10n_pt_dri_subject_amount">B</field>
-        <field name="l10n_pt_dmr_subject_amount">A</field>
-        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
-        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
-        <field name="l10n_pt_standard_rule">True</field>
-        <field name="l10n_pt_affects_income_tax">True</field>
-        <field name="l10n_pt_affects_temr">True</field>
-    </record>
-
-    <record id="rule_pt_discount_five_shift_regime" model="hr.salary.rule">
-        <field name="category_id" ref="DES" />
-        <field name="name">Desconto Regime de 5 Turnos</field>
-        <field name="code">DES_REG_5_TUR</field>
-        <field name="sequence">232</field>
-        <field name="condition_select">python</field>
-        <field name="condition_python">
-result = 'REG_5_TUR' in rules and pt_get_proportional_allowance(rules["REG_5_TUR"], pt_get_result_rules("REG_5_TUR", result_rules))</field>
-        <field name="amount_select">code</field>
-        <field name="amount_python_compute">
-result = -pt_get_proportional_allowance(rules["REG_5_TUR"], pt_get_result_rules("REG_5_TUR", result_rules))
-</field>
-        <field name="l10n_pt_dri_subject_amount">B</field>
-        <field name="l10n_pt_dmr_subject_amount">A</field>
-        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
-        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
-        <field name="l10n_pt_standard_rule">True</field>
-        <field name="l10n_pt_affects_income_tax">True</field>
-        <field name="l10n_pt_affects_temr">True</field>
-    </record>
-
     <record id="rule_pt_taxable_christ_allow_b_inden" model="hr.salary.rule">
         <field name="category_id" ref="SUBS_NAT_TRIBUTAVEL" />
         <field name="name">Subs. Natal Tributável (Base Independente)</field>
@@ -2857,12 +2780,20 @@ if 'SUBS_NAT_TRIB_AUTO' in inputs:
         + result_rules["SUBS_NATAL_PROP"]["total"]
     )
 else:
-    if version.contract_date_start.year &lt; payslip.date_to.year:
+    # Each twelfth is taxed at the rate of the whole allowance (art. 99.º-C
+    # nº6 CIRS). A full month's allowance is taken as the whole allowance, also
+    # in the admission and cessation years. Paid in one go in those years, the
+    # allowance is only the proportional one (art. 263.º nº2 a) and b) CT) and
+    # the rate follows the amount paid (art. 99.º-C nº5 CIRS).
+    if not (pt_is_admission_year(payslip) or pt_is_cessation_year(payslip)) or (
+        "SUBS_NAT_DUO" in rules or "SUBS_NAT_DUO_50" in rules
+    ):
         # The rate must be based on the full reference, not on how much of it
         # is actually paid on any single slip. But if the slips already paid
         # this period (e.g. an independent christmas receipt) add up to more
         # than that reference, the base must follow the higher real amount
-        # instead of understating it.
+        # instead of understating it. Proportionals are part of what is paid,
+        # not an extra on top of the reference.
         previous_slip = payslip.l10n_pt_previous_payslip_id
         previous_paid = 0
         while previous_slip:
@@ -2880,8 +2811,20 @@ else:
             )
             previous_slip = previous_slip.l10n_pt_previous_payslip_id
         result = (
-            max(pt_get_christmas_allowance(result_rules_pt, version), previous_paid)
-            + result_rules["SUBS_NATAL_PROP"]["total"]
+            max(
+                pt_get_christmas_allowance(result_rules_pt, version),
+                previous_paid
+                + sum(
+                    result_rules[code]["total"]
+                    for code in (
+                        "SUBS_NAT",
+                        "SUBS_NAT_DUO",
+                        "SUBS_NAT_DUO_50",
+                        "SUBS_NAT_50",
+                        "SUBS_NATAL_PROP",
+                    )
+                ),
+            )
         )
     else:
         result = (
@@ -3046,12 +2989,20 @@ if 'SUBS_FER_TRIB_AUTO' in inputs:
         + result_rules["SUBS_FER_ANOS_ANT"]["total"]
     )
 else:
-    if version.contract_date_start.year &lt; payslip.date_to.year:
+    # Each twelfth is taxed at the rate of the whole allowance (art. 99.º-C
+    # nº6 CIRS). A full month's allowance is taken as the whole allowance, also
+    # in the admission and cessation years. Paid in one go in those years, the
+    # allowance follows the holidays due then (art. 239.º nº1 and art. 245.º
+    # nº1 CT) and the rate follows the amount paid (art. 99.º-C nº5 CIRS).
+    if not (pt_is_admission_year(payslip) or pt_is_cessation_year(payslip)) or (
+        "SUBS_FER_DUO" in rules or "SUBS_FER_DUO_50" in rules
+    ):
         # The rate must be based on the full reference, not on how much of it
         # is actually paid on any single slip. But if the slips already paid
         # this period (e.g. an independent holidays receipt) add up to more
         # than that reference, the base must follow the higher real amount
-        # instead of understating it.
+        # instead of understating it. Proportionals are part of what is paid,
+        # not an extra on top of the reference.
         previous_slip = payslip.l10n_pt_previous_payslip_id
         previous_paid = 0
         while previous_slip:
@@ -3070,9 +3021,21 @@ else:
             )
             previous_slip = previous_slip.l10n_pt_previous_payslip_id
         result = (
-            max(pt_get_holiday_allowance(result_rules_pt, version), previous_paid)
-            + result_rules["SUBS_FER_PROP"]["total"]
-            + result_rules["SUBS_FER_ANOS_ANT"]["total"]
+            max(
+                pt_get_holiday_allowance(result_rules_pt, version),
+                previous_paid
+                + sum(
+                    result_rules[code]["total"]
+                    for code in (
+                        "SUBS_FER",
+                        "SUBS_FER_DUO",
+                        "SUBS_FER_DUO_50",
+                        "SUBS_FER_50",
+                        "SUBS_FER_PROP",
+                        "SUBS_FER_ANOS_ANT",
+                    )
+                ),
+            )
         )
     else:
         result = (
@@ -3245,6 +3208,23 @@ result = 'DED_SEG_S' in inputs</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
 result = - inputs['DED_SEG_S'].amount</field>
+        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
+        <field name="l10n_pt_standard_rule">True</field>
+        <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
+    </record>
+
+    <record id="rule_pt_union_dues" model="hr.salary.rule">
+        <field name="category_id" ref="DES" />
+        <field name="name">Quota Sindical</field>
+        <field name="code">QUOTA_SIND</field>
+        <field name="sequence" eval="283" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = employee.l10n_pt_union_dues_rate and pt_get_union_dues_base(result_rules_pt)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result_rate = - employee.l10n_pt_union_dues_rate
+result = pt_get_union_dues_base(result_rules_pt)</field>
         <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
         <field name="l10n_pt_standard_rule">True</field>
         <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
@@ -3760,6 +3740,29 @@ if result_rules["SS_EP"]["amount"]:
     </data>
 
     <!-- Input Type -->
+    <record
+        id="input_pt_temporary_partial_incapacity_amount"
+        model="hr.payslip.input.type"
+    >
+        <field name="name">Incapacidade Temporária Parcial [valor]</field>
+        <field name="code">ITP_VALOR</field>
+        <field name="country_id" ref="base.pt" />
+        <field
+            name="struct_ids"
+            eval="[(4, ref('ptplus_payroll.hr_payroll_structure_pt_monthly_pay'))]"
+        />
+    </record>
+
+    <record id="input_pt_temporary_partial_incapacity" model="hr.payslip.input.type">
+        <field name="name">Incapacidade Temporária Parcial [%]</field>
+        <field name="code">ITP</field>
+        <field name="country_id" ref="base.pt" />
+        <field
+            name="struct_ids"
+            eval="[(4, ref('ptplus_payroll.hr_payroll_structure_pt_monthly_pay'))]"
+        />
+    </record>
+
     <record id="input_pt_kms_in_own_car" model="hr.payslip.input.type">
         <field name="name">Deslocação em viatura própria [Km's]</field>
         <field name="code">DES_VPROP</field>
