@@ -8,6 +8,9 @@
         >{{ object.employee_id.name }}, um novo recibo está disponível para si</field>
         <field name="email_from">{{object.company_id.email}}</field>
         <field name="email_to">{{object.employee_id.private_email}}</field>
+        <!-- Odoo 19+ sends to the default recipients of the record unless
+             this is off: the payslip has none, the mail goes to email_to. -->
+        <field name="use_default_to" eval="False" />
         <field name="model_id" ref="hr_payroll.model_hr_payslip" />
         <field name="auto_delete" eval="False" />
         <field name="lang">pt_PT</field>

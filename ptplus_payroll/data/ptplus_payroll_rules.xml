@@ -1963,6 +1963,28 @@ else:
         <field name="l10n_pt_affects_temr">True</field>
     </record>
 
+    <record id="rule_pt_night_allowance_hours" model="hr.salary.rule">
+        <field name="category_id" ref="ABONO" />
+        <field name="name">Subsídio Noturno [h]</field>
+        <field name="code">SUBS_NOTURNO_H</field>
+        <field name="l10n_pt_description_on_payslip">Subsídio Noturno</field>
+        <field name="sequence">151</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = 'SUBS_NOTURNO_H' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result_qty = inputs['SUBS_NOTURNO_H'].amount
+result = pt_get_night_allowance(version.l10n_pt_night_work_rate, result_rules_pt)</field>
+        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
+        <field name="l10n_pt_dri_subject_amount">T</field>
+        <field name="l10n_pt_dmr_subject_amount">A</field>
+        <field name="l10n_pt_dmr_exempt_amount">N/A</field>
+        <field name="l10n_pt_standard_rule">True</field>
+        <field name="l10n_pt_affects_income_tax">True</field>
+        <field name="l10n_pt_affects_temr">True</field>
+    </record>
+
     <record id="rule_pt_severance_pay" model="hr.salary.rule">
         <field name="category_id" ref="ABONO" />
         <field
@@ -3213,6 +3235,23 @@ result = - inputs['DED_SEG_S'].amount</field>
         <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
     </record>
 
+    <record id="rule_pt_union_dues" model="hr.salary.rule">
+        <field name="category_id" ref="DES" />
+        <field name="name">Quota Sindical</field>
+        <field name="code">QUOTA_SIND</field>
+        <field name="sequence" eval="283" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = employee.l10n_pt_union_dues_rate and pt_get_union_dues_base(result_rules_pt)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result_rate = - employee.l10n_pt_union_dues_rate
+result = pt_get_union_dues_base(result_rules_pt)</field>
+        <field name="struct_id" ref="hr_payroll_structure_pt_monthly_pay" />
+        <field name="l10n_pt_standard_rule">True</field>
+        <field name="l10n_pt_excluded_from_wage_garnishment_base">True</field>
+    </record>
+
     <record id="rule_pt_tax_base_irs_adds_to_base_total" model="hr.salary.rule">
         <field name="active">False</field>
         <field name="category_id" ref="hr_payroll.DED" />
@@ -3789,6 +3828,16 @@ if result_rules["SS_EP"]["amount"]:
     <record id="input_pt_night_allowance" model="hr.payslip.input.type">
         <field name="name">Subsídio Noturno [valor]</field>
         <field name="code">SUBS_NOTURNO</field>
+        <field name="country_id" ref="base.pt" />
+        <field
+            name="struct_ids"
+            eval="[(4, ref('ptplus_payroll.hr_payroll_structure_pt_monthly_pay'))]"
+        />
+    </record>
+
+    <record id="input_pt_night_allowance_hours" model="hr.payslip.input.type">
+        <field name="name">Subsídio Noturno [h]</field>
+        <field name="code">SUBS_NOTURNO_H</field>
         <field name="country_id" ref="base.pt" />
         <field
             name="struct_ids"

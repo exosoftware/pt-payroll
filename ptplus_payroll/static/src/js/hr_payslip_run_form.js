@@ -1,4 +1,6 @@
+/* global luxon */
 import {PayslipBatchFormController} from "@hr_payroll/views/payslip_run_form/hr_payslip_run_form";
+import {VersionPayrunListController} from "@hr_payroll/views/payslip_run_version_list/hr_version_list_controller";
 import {markup} from "@odoo/owl";
 import {patch} from "@web/core/utils/patch";
 import {serializeDate} from "@web/core/l10n/dates";
@@ -31,5 +33,23 @@ patch(PayslipBatchFormController.prototype, {
                 raw_record: data,
             },
         });
+    },
+});
+
+patch(VersionPayrunListController.prototype, {
+    buildRawRecord(rawRecord) {
+        // The pay run is created from the values of the dialog: the period
+        // for counting work entries needs plain dates, as the period itself.
+        const record = super.buildRawRecord(...arguments);
+        for (const name of [
+            "l10n_pt_attendance_date_from",
+            "l10n_pt_attendance_date_to",
+        ]) {
+            const value = rawRecord[name];
+            const date =
+                typeof value === "string" ? luxon.DateTime.fromISO(value) : value;
+            record[name] = date ? date.toISODate() : false;
+        }
+        return record;
     },
 });

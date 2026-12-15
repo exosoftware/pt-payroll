@@ -237,10 +237,23 @@
                             <field name="line_ids" readonly="state == 'confirmed'">
                                 <list
                                     editable="bottom"
-                                    decoration-danger="ss_state == 'alert'"
+                                    decoration-danger="ss_state == 'alert' or period_to_review"
                                     decoration-muted="ss_state == 'substituted'"
                                     decoration-info="manual"
                                 >
+                                    <field name="refund_line" column_invisible="1" />
+                                    <field
+                                        name="period_to_review"
+                                        column_invisible="1"
+                                    />
+                                    <button
+                                        name="action_show_period_review"
+                                        type="object"
+                                        icon="fa-exclamation-triangle"
+                                        class="text-danger"
+                                        title="Period to Review"
+                                        invisible="not period_to_review"
+                                    />
                                     <field
                                         name="employee_id"
                                         widget="many2one_avatar_employee"
@@ -261,6 +274,7 @@
                                     <field name="days" />
                                     <field name="amount" />
                                     <field name="manual" optional="show" />
+                                    <field name="refund_amount" optional="hide" />
                                     <field
                                         name="correction_amount"
                                         optional="show"
