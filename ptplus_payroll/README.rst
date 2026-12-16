@@ -49,6 +49,16 @@ change.
 Changelog
 =========
 
+9.18.8 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The module update stopped with the error "The period for counting work entries
+  must have both dates, and end by the last day of the pay run" in a database
+  with a pay run that ends before the attendance closing day, such as a pay run
+  of a single day. Such a pay run now keeps its own dates, and has no period for
+  counting work entries.
+
 9.18.7 (2026-12-15)
 ~~~~~~~~~~~~~~~~~~~
 **Bugfixes**
