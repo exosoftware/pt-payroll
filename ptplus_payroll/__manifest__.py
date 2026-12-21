@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://github.com/exosoftware/portugal-payroll",
     "category": "Localization",
-    "version": "18.0.9.15.1",
+    "version": "18.0.9.17.7",
     "depends": [
         "hr_contract",
         "ptplus",

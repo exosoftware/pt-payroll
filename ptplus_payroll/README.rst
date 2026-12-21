@@ -49,6 +49,229 @@ change.
 Changelog
 =========
 
+9.17.7 (2026-12-21)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The professions, professional categories and qualifications no longer make
+  the Odoo automated tests fail, for instance in the development builds of
+  Odoo.sh. The names shown for them do not change.
+
+9.17.6 (2026-12-18)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In the DRI, the Social Security communication (SCC) and the holiday sheets,
+  an absence now lowers every remuneration code of the pay it takes away, in
+  proportion to each one: the base pay ("P") and, for example, the work
+  schedule exemption or the cash shortage allowance ("M"). Before, the whole
+  absence went on "P" while "M" kept the full allowance, so a month of absence
+  declared "P" negative and Social Security refused the file. The same applies
+  to the days of an admission or a termination in the middle of the month, to
+  a temporary partial incapacity and to the "Assiduidade (mês anterior)" input.
+  The total declared for each employee does not change.
+- The part of an absence that belongs to the previous month is also split: the
+  correction of that month lowers "P" (with the days) and each other code.
+
+9.17.5 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The module update stopped with the error "The period for counting work entries
+  must have both dates, and end by the last day of the pay run" in a database
+  with a pay run that ends before the attendance closing day, such as a pay run
+  of a single day. Such a pay run now keeps its own dates, and has no period for
+  counting work entries.
+
+9.17.4 (2026-12-15)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The accounts proposed for the employer Social Security contribution were
+  swapped: the payslip entry put the cost account (635) at the credit and the
+  Social Security account (245) at the debit. A new configuration now proposes
+  635 at the debit and 245 at the credit. A database installed on version 18 or
+  later keeps the accounts it has: check the accounts of the salary rule
+  "Segurança Social Entidade Patronal".
+
+9.17.3 (2026-12-15)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- SCC statement: a payslip that returns part of a holiday or Christmas
+  allowance paid in an earlier month (e.g. the allowance settlement on a
+  termination) no longer stops the computation of the month with the "negative
+  remuneration values" error. The refund becomes a line of the month, in red
+  and with a danger sign, and the month cannot be sent while that line is there.
+- On that line, the user only sets in "Year-Month" the month the allowance was
+  paid. The amount then becomes the total that month declares less the refund,
+  as Social Security takes the total of each month and nature, not the
+  difference. The line is sent with the statement it belongs to, and computing
+  the statement again keeps it.
+- If the month the allowance was paid has its own SCC statement, computing it
+  again declares the same total, and shows the refund in "Later-Month
+  Corrections".
+
+9.17.2 (2026-12-14)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- New "Subsídio Noturno [h]" salary input, to pay the night allowance from a
+  number of hours. The payslip computes the value on its own line: the hours
+  times the hourly wage times the night work percentage of the employee. Unlike
+  "Trabalho Noturno [h]", it pays only the night increase, not the hour itself.
+  The payslip PDF names the line "Subsídio Noturno".
+  It can be imported with the other salary inputs.
+- The new line has the same IRS, Social Security, DRI and DMR treatment as the
+  "Subsídio Noturno [valor]" input, which stays available.
+
+9.17.1 (2026-12-09)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- A PDF attached to a payslip by hand, for example a mileage map or an expense
+  receipt, no longer stops the payslip PDF from being filed in the employee's
+  Documents when the payslip is sent by email.
+
+9.17.0 (2026-12-06)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- Attendance closing day. A company that closes the attendance of the month
+  before the last day of the month (for example on the 20th) can now set
+  that day in the Payroll settings and process its pay runs by calendar
+  month:
+
+  - The pay run and its payslips are the calendar month, chosen on the pay
+    run by its reference month and year.
+  - Each payslip has a "Period for Counting Work Entries": from the day after
+    the attendance of the previous payslip of the employee closed, to the
+    closing day. The absences, the overtime and the meal allowance of the
+    payslip are those of that period. The absences after the closing day are
+    deducted on the next payslip and declared to Social Security under the
+    month before.
+  - The period for counting work entries can be changed on the pay run, before
+    its payslips are created.
+  - An employee admitted after the closing day has a payslip in that month.
+    A contract that ends after the closing day is settled on the payslip of
+    that month.
+  - The validation of a payslip closes the attendance up to the closing day
+    only. A time off registered afterwards on a later day of the month goes
+    to the next payslip, and is not marked as late.
+  - A payslip created outside a pay run gets the same period.
+
+  Without a closing day on the company nothing changes: a pay run that spans
+  two months (for example from the 21st to the 20th) works as before.
+
+9.16.1 (2026-12-04)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- A pay run can now create independent payslips of the "Normal" kind. The
+  "Independent Slip" field of the pay run has the new "Normal" option, next
+  to the holiday and Christmas allowances. Before, a "Normal" independent
+  payslip could only be created one at a time, on the payslip form.
+- The payslips of that pay run pay no base salary and no monthly allowances.
+  Each one pays only the salary inputs entered on it afterwards, for example
+  per diems or a bonus, with the IRS and the Social Security that those
+  amounts are subject to.
+- The pay run does not depend on the monthly payroll. It takes any employee,
+  also those that already have the month's regular payslip.
+
+9.16.0 (2026-12-04)
+~~~~~~~~~~~~~~~~~~~
+**Features**
+
+- The payslip now withholds the union dues. The employee form has a new
+  "Union Dues (%)" field, next to "Syndicate", and the payslip withholds that
+  percentage on the new "Quota Sindical" line.
+- By default the percentage applies to the base wage paid in the month: an
+  absence that takes pay away lowers the dues, and the holiday and Christmas
+  allowances pay none. The new "Affects Union Dues" option of the salary
+  rules sets which lines count.
+- The union dues lower the net pay only. They do not change the IRS, the
+  Social Security or the amount of a wage garnishment.
+- The DMR declares the union dues withheld in the month, on the employment
+  income of each employee and on the totals. Before, it always declared zero.
+- The "Quota Sindical" rule has no accounts by default. Set them on the rule
+  with the account of the amount that the company owes to the union.
+
+9.15.5 (2026-11-30)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- An end of contract payslip no longer loses the base salary and the other
+  monthly allowances because of another payslip of the same month:
+
+  - When an independent payslip of that month (for example the Christmas
+    allowance or a bonus) was created first, the end of contract payslip pays
+    the month. Before, it only deducted the days after the end of the
+    contract.
+  - After an update of the contractual conditions in the middle of the
+    month, the payslip of the contract that ended pays its days, also when
+    the payslip of the new contract was created first. Before, it only
+    deducted days, and the two payslips did not pay the whole month.
+
+  The end of contract payslip still pays no monthly allowances when an
+  earlier payslip already paid those days: an end after a pay run that spans
+  two months (for example from the 21st to the 20th), or an end registered
+  after the month was processed.
+
+9.15.4 (2026-11-27)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In a pay run that spans two months (for example from the 21st to the 20th),
+  a payslip extended up to the end of a long absence now agrees with the
+  payslips that come after it:
+
+  - When the absence ends on the first day of the next pay run, that day is
+    deducted once. Before, the next payslip deducted it again.
+  - When the contract ends on that first day and the payslip is extended up
+    to it, the next pay run has no other payslip for that contract. Before,
+    it deducted the days up to the end of the month a second time.
+  - When the contract ends by an update of the contractual conditions and a
+    new contract starts the next day, the extended payslip is a normal month.
+    Before, it was an end of contract payslip and deducted the days up to
+    the end of the month.
+  - When the contract ends by a renewal, the payslip of the renewing
+    contract starts after the extended payslip. Before, the days of absence
+    between them were deducted twice.
+
+9.15.3 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- When a contract ends by an update of the contractual conditions or by a
+  renewal, and the new contract starts the next day, the employment goes on
+  and the payslips now show it. This applies to pay runs that do not follow
+  the calendar month (for example from the 21st to the 20th), when the new
+  contract starts from the first day of a pay run to the end of that month.
+  The contract that ended keeps that month paid in full, on a normal payslip,
+  and the new contract is paid from the next pay run, as a normal month.
+  Before, when an updated contract ended on the last day of a pay run or on
+  the first day of the next one, an end of contract payslip deducted the days
+  up to the end of the month, and no payslip paid them. A renewal in that
+  period left the employee without a payslip in the pay run of that month.
+  In any pay run, when an updated contract ends on its last day, the payslip
+  is now a normal month and no longer an end of contract. A payslip created
+  outside a pay run keeps the previous behaviour.
+
+9.15.2 (2026-11-25)
+~~~~~~~~~~~~~~~~~~~
+**Improvement**
+
+- In a pay run that spans two months (for example from the 21st to the 20th),
+  any absence that is deducted from the pay now extends the payslip up to
+  the last day of the absence, and at most to the end of the month or of the
+  contract. This applies when the absence starts by the end of the
+  processing period and ends after it. Before, only Social Security leaves
+  did this. Other long absences, such as an absence due to an accident at
+  work, left the rest of the month paid in advance, and the next payslip
+  deducted it. Absences in a row count as one absence, also when only days
+  off are between them. Holidays taken and paid absences do not extend the
+  payslip.
+
 9.15.1 (2026-11-24)
 ~~~~~~~~~~~~~~~~~~~
 **Bugfixes**
