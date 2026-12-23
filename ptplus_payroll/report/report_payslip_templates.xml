@@ -442,16 +442,17 @@
             >str(round(abs(line.rate) if line.code in ('SS', 'QUOTA_SIND') else line.rate, 2)) + ' %'</attribute>
         </xpath>
         <!-- Absence/holiday lines show the number of days instead of the
-             computed quantity, and no unit amount. -->
+             computed quantity, and no unit amount. Overtime lines always show
+             the hours and the hourly amount, also for 1 hour or less. -->
         <xpath expr="//td[@id='payslip_line_amount']/span" position="attributes">
             <attribute
                 name="t-if"
-            >(line.quantity > 1 or line.rate &lt; 100) and not ('FALTA' in line.code or 'FERIAS' in line.code)</attribute>
+            >(line.quantity > 1 or line.rate &lt; 100) and not ('FALTA' in line.code or 'FERIAS' in line.code) or line.code.startswith('EXTRA')</attribute>
         </xpath>
         <xpath expr="//td[@id='payslip_line_quantity']/span" position="attributes">
             <attribute
                 name="t-if"
-            >line.quantity > 1 and not ('FALTA' in line.code or 'FERIAS' in line.code)</attribute>
+            >line.quantity > 1 and not ('FALTA' in line.code or 'FERIAS' in line.code) or line.code.startswith('EXTRA')</attribute>
         </xpath>
         <xpath expr="//td[@id='payslip_line_quantity']/span" position="before">
             <span

@@ -49,6 +49,73 @@ change.
 Changelog
 =========
 
+9.18.14 (2026-12-23)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The printed payslip now always shows the hours and the hourly amount of the
+  overtime lines. Before, an overtime line of 1 hour or less only showed the
+  total.
+
+9.18.13 (2026-12-23)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In the SCC statement, the expected obligation now only counts the values of
+  the statement month, so it can be compared with the obligation Social
+  Security assesses and with the payment document. Before, a holiday or
+  Christmas allowance refund set to the month the allowance was paid was added
+  to it too, although Social Security assesses it in that month.
+
+9.18.12 (2026-12-22)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In a salary complement of a Portuguese company marked as an attachment
+  ("É Penhora"), the input type now only lists the attachment types of the Portuguese localization,
+  "Penhora de Salário [valor]" and "Penhora de Salário B [valor]". Before, the
+  Odoo standard "Penhora de Salário" type was listed too, but the Portuguese
+  structure does not deduct it. Saving an attachment with an unsupported type
+  is now refused.
+- In a Portuguese company, the other salary complements list the Portuguese
+  input types again, without the attachment types.
+- The payslip only adds to the amount already attached of a complement when it
+  creates the matching attachment line. Before, an attachment with an
+  unsupported type was marked as attached and completed although nothing was
+  deducted from the employee.
+
+9.18.11 (2026-12-21)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The professions, professional categories and qualifications no longer make
+  the Odoo automated tests fail, for instance in the development builds of
+  Odoo.sh. The names shown for them do not change.
+
+9.18.10 (2026-12-18)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- In the DRI, the Social Security communication (SCC) and the holiday sheets,
+  an absence now lowers every remuneration code of the pay it takes away, in
+  proportion to each one: the base pay ("P") and, for example, the work
+  schedule exemption or the cash shortage allowance ("M"). Before, the whole
+  absence went on "P" while "M" kept the full allowance, so a month of absence
+  declared "P" negative and Social Security refused the file. The same applies
+  to the days of an admission or a termination in the middle of the month, to
+  a temporary partial incapacity and to the "Assiduidade (mês anterior)" input.
+  The total declared for each employee does not change.
+- The part of an absence that belongs to the previous month is also split: the
+  correction of that month lowers "P" (with the days) and each other code.
+
+9.18.9 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- Employee form: the "First Contract" label no longer shows on employees of
+  companies outside Portugal. Before, the date was hidden, but its label stayed
+  empty on the form.
+
 9.18.8 (2026-12-16)
 ~~~~~~~~~~~~~~~~~~~
 **Bugfixes**

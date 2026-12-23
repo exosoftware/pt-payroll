@@ -560,11 +560,18 @@
                 </group>
             </xpath>
             <field name="wage_type" position="before">
-                <label for="l10n_pt_first_contract_date" string="First Contract" />
-                <div class="o_row" name="first_contract_date">
+                <label
+                    for="l10n_pt_first_contract_date"
+                    string="First Contract"
+                    invisible="country_code != 'PT'"
+                />
+                <div
+                    class="o_row"
+                    name="first_contract_date"
+                    invisible="country_code != 'PT'"
+                >
                     <field
                         name="l10n_pt_first_contract_date"
-                        invisible="country_code != 'PT'"
                         class="o_hr_narrow_field me-3"
                     />
                 </div>

@@ -2625,6 +2625,7 @@ msgstr "Correção de Provisão de Subs. de Natal"
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payroll_edit_payslip_worked_days_line__country_code
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payroll_structure__country_code
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_payslip_run__country_code
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_complement_pt__country_code
 #: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_rule__country_code
 msgid "Country Code"
 msgstr "Código do País"
@@ -10927,6 +10928,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/ptplus_payroll/models/hr_salary_complement_pt.py:0
 msgid ""
+"The input type '%(input_type)s' is not processed as an attachment by the "
+"Portuguese payroll. Use one of: %(supported)s."
+msgstr ""
+"O tipo de entrada '%(input_type)s' não é processado como penhora pelos "
+"salários portugueses. Use um destes: %(supported)s."
+
+#. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_salary_complement_pt.py:0
+msgid ""
 "The incapacity degree must be greater than 0% and lower than 100%. An "
 "absolute incapacity is recorded as an absence due to an accident at work."
 msgstr ""
@@ -10963,13 +10974,15 @@ msgid ""
 "quotation and contribution rates. Computed on the declared values (not on "
 "the payslips) so each month carries the obligation of what it declares - a "
 "payslip may withhold contributions on values declared with the previous "
-"month."
+"month. Values of another month (an allowance refund) are left out: Social "
+"Security assesses them in that month."
 msgstr ""
 "A obrigação que os valores declarados produzem: cada valor vezes as taxas de "
 "quotização e de contribuição do trabalhador. Calculada sobre os valores "
 "declarados (não sobre os recibos) para que cada mês carregue a obrigação do "
 "que declara - um recibo pode reter contribuições sobre valores declarados no "
-"mês anterior."
+"mês anterior. Os valores de outro mês (devolução de um subsídio) ficam de "
+"fora: a Segurança Social apura-os nesse mês."
 
 #. module: ptplus_payroll
 #. odoo-python
