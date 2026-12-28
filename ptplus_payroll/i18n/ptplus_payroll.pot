@@ -1693,6 +1693,14 @@ msgid "Attachments"
 msgstr ""
 
 #. module: ptplus_payroll
+#. odoo-python
+#: code:addons/ptplus_payroll/models/hr_payslip.py:0
+msgid ""
+"Attachments not deducted: the salary structure does not process their input "
+"type"
+msgstr ""
+
+#. module: ptplus_payroll
 #: model:ir.model.fields,field_description:ptplus_payroll.field_res_company__l10n_pt_attendance_closing_day
 #: model:ir.model.fields,field_description:ptplus_payroll.field_res_config_settings__l10n_pt_attendance_closing_day
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.res_config_settings_view_form_pt
@@ -8719,6 +8727,7 @@ msgstr ""
 
 #. module: ptplus_payroll
 #: model:ir.model,name:ptplus_payroll.model_hr_payroll_structure
+#: model:ir.model.fields,field_description:ptplus_payroll.field_hr_salary_complement_pt__l10n_pt_structure_id
 #: model_terms:ir.ui.view,arch_db:ptplus_payroll.employee_send_email_button_view_pt
 msgid "Salary Structure"
 msgstr ""
@@ -10435,7 +10444,7 @@ msgstr ""
 #: code:addons/ptplus_payroll/models/hr_salary_complement_pt.py:0
 msgid ""
 "The input type '%(input_type)s' is not processed as an attachment by the "
-"Portuguese payroll. Use one of: %(supported)s."
+"salary structure '%(structure)s'. Available types: %(supported)s."
 msgstr ""
 
 #. module: ptplus_payroll

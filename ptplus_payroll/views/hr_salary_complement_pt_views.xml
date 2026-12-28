@@ -161,6 +161,7 @@
                         <group>
                             <field name="description" readonly="state == 'completed'" />
                             <field name="country_code" invisible="1" />
+                            <field name="l10n_pt_structure_id" invisible="1" />
                             <field
                                 name="is_attachment"
                                 readonly="state == 'completed'"
@@ -169,14 +170,14 @@
                                 name="input_type_id"
                                 invisible="is_attachment"
                                 readonly="state == 'completed'"
-                                domain="[('country_id.code', '=', 'PT'), ('code', 'not in', ['PENHORA', 'PENHORA_B'])] if country_code == 'PT' else []"
+                                domain="[('country_id.code', '=', 'PT'), '!', ('code', '=like', 'PENHORA%')] if country_code == 'PT' else []"
                             />
 
                             <field
                                 name="input_type_id"
                                 invisible="not is_attachment"
                                 readonly="state == 'completed'"
-                                domain="[('country_id.code', '=', 'PT'), ('code', 'in', ['PENHORA', 'PENHORA_B'])] if country_code == 'PT' else []"
+                                domain="[('struct_ids', 'in', [l10n_pt_structure_id]), ('code', '=like', 'PENHORA%')] if country_code == 'PT' else []"
                             />
                             <field name="l10n_pt_is_incapacity" invisible="1" />
                             <field

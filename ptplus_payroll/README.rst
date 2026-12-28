@@ -49,6 +49,26 @@ change.
 Changelog
 =========
 
+9.18.16 (2026-12-28)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- An attachment ("É Penhora") now accepts every attachment type available in
+  the salary structure of the employee, that is, the input types linked to that
+  structure whose code starts with ``PENHORA``. Since 9.18.12 only the two
+  standard types were accepted, so an attachment with a type created by the
+  company was no longer deducted on the payslip.
+- The payslip now shows a warning when the employee has a running attachment
+  that the salary structure does not deduct. Before, nothing indicated it.
+
+9.18.15 (2026-12-28)
+~~~~~~~~~~~~~~~~~~~~
+**Bugfixes**
+
+- The "Hora Extra Dias Úteis (Mês Anterior)[h]" input now pays its own hours.
+  Before, the payslip gave an error, or paid the hours of the "Hora Extra Dias
+  Úteis [h]" input when the payslip had both.
+
 9.18.14 (2026-12-23)
 ~~~~~~~~~~~~~~~~~~~~
 **Bugfixes**

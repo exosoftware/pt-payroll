@@ -1838,7 +1838,7 @@ result = 'EXTRA3300' in inputs or ('EXTRA3300' in worked_days and version.l10n_p
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
 if 'EXTRA3300' in inputs:
-    result_qty = inputs['EXTRA400'].amount
+    result_qty = inputs['EXTRA3300'].amount
 else:
     result_qty = worked_days["EXTRA3300"].amount
 result = pt_get_overtime(version.l10n_pt_overtime_workdays_rate, result_rules_pt)</field>
